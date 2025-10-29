@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الرعاية الصحية - ChartLead</title>
+    
+    <style>
+        :root {
+            --primary-color: #dc2626;
+            --secondary-color: #ef4444;
+            --accent-color: #f87171;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --bg-tertiary: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+            
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            
+            --border-radius-sm: 0.375rem;
+            --border-radius-md: 0.5rem;
+            --border-radius-lg: 0.75rem;
+            --border-radius-xl: 1rem;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--spacing-md) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+        }
+
+        .dashboard-header {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .dashboard-title {
+            font-size: 2.25rem;
+            font-weight: bold;
+            margin-bottom: var(--spacing-sm);
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .metric-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .metric-title {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .metric-icon {
+            font-size: 1.5rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .metric-change {
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .change-positive {
+            color: var(--success-color);
+        }
+
+        .change-negative {
+            color: var(--error-color);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .chart-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .chart-container {
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .patient-table {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th,
+        .table td {
+            text-align: right;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table td {
+            color: var(--text-secondary);
+        }
+
+        .status-badge {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-critical {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-color);
+        }
+
+        .status-stable {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-monitoring {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+        }
+
+        @media (max-width: 768px) {
+            .main {
+                padding: var(--spacing-md);
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🏥</div>
+                <div class="logo-text">مستشفى الملك فهد - لوحة التحكم</div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="exportReport()">📊 تصدير التقرير</button>
+                <button class="btn btn-primary" onclick="refreshData()">🔄 تحديث البيانات</button>
+                <a href="../templates.html" class="btn btn-secondary">← العودة للقوالب</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">🏥 لوحة معلومات الرعاية الصحية</h1>
+            <p class="dashboard-subtitle">مراقبة جودة الرعاية وأداء المستشفى - تحديث: أكتوبر 2024</p>
+        </div>
+
+        <!-- Health Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">عدد المرضى</span>
+                    <span class="metric-icon">👥</span>
+                </div>
+                <div class="metric-value">1,248</div>
+                <div class="metric-change change-positive">
+                    ↗️ +5.8% من الشهر الماضي
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">معدل الشفاء</span>
+                    <span class="metric-icon">💊</span>
+                </div>
+                <div class="metric-value">94.2%</div>
+                <div class="metric-change change-positive">
+                    ↗️ +2.1% من الشهر الماضي
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">متوسط وقت الانتظار</span>
+                    <span class="metric-icon">⏱️</span>
+                </div>
+                <div class="metric-value">18 دقيقة</div>
+                <div class="metric-change change-negative">
+                    ↗️ +3 دقائق من الأمس
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">معدل إشغال الأسرة</span>
+                    <span class="metric-icon">🛏️</span>
+                </div>
+                <div class="metric-value">82%</div>
+                <div class="metric-change change-positive">
+                    ↗️ +4% من الأمس
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">رضا المرضى</span>
+                    <span class="metric-icon">😊</span>
+                </div>
+                <div class="metric-value">4.6/5</div>
+                <div class="metric-change change-positive">
+                    ↗️ +0.2 من الشهر الماضي
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">الحالات الطارئة</span>
+                    <span class="metric-icon">🚨</span>
+                </div>
+                <div class="metric-value">47</div>
+                <div class="metric-change change-negative">
+                    ↗️ +12 من الأمس
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Analytics -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">📈 اتجاه زيارات المرضى</h3>
+                </div>
+                <div class="chart-container" id="patient-visits"></div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">🏥 توزيع الأقسام</h3>
+                </div>
+                <div class="chart-container" id="department-distribution"></div>
+            </div>
+        </div>
+
+        <!-- Clinical Analysis -->
+        <div class="analysis-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">💊 فعالية العلاجات</h3>
+                </div>
+                <div class="chart-container" id="treatment-effectiveness"></div>
+            </div>
+
+            <div class="patient-table">
+                <div class="chart-header">
+                    <h3 class="chart-title">🩺 الحالات الحرجة</h3>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>المريض</th>
+                            <th>القسم</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>أحمد محمد</td>
+                            <td>العناية المركزة</td>
+                            <td><span class="status-badge status-critical">حرجة</span></td>
+                        </tr>
+                        <tr>
+                            <td>فاطمة علي</td>
+                            <td>الجراحة</td>
+                            <td><span class="status-badge status-monitoring">مراقبة</span></td>
+                        </tr>
+                        <tr>
+                            <td>محمد حسن</td>
+                            <td>القلب</td>
+                            <td><span class="status-badge status-stable">مستقرة</span></td>
+                        </tr>
+                        <tr>
+                            <td>مريم أحمد</td>
+                            <td>الأطفال</td>
+                            <td><span class="status-badge status-monitoring">مراقبة</span></td>
+                        </tr>
+                        <tr>
+                            <td>عبدالله سالم</td>
+                            <td>الطوارئ</td>
+                            <td><span class="status-badge status-critical">حرجة</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Healthcare data
+        const healthcareData = {
+            patientVisits: [
+                { day: 'الإثنين', visits: 185 },
+                { day: 'الثلاثاء', visits: 198 },
+                { day: 'الأربعاء', visits: 175 },
+                { day: 'الخميس', visits: 210 },
+                { day: 'الجمعة', visits: 165 },
+                { day: 'السبت', visits: 145 },
+                { day: 'الأحد', visits: 132 }
+            ],
+            departmentDistribution: [
+                { department: 'الطوارئ', patients: 28 },
+                { department: 'الجراحة', patients: 22 },
+                { department: 'القلب', patients: 18 },
+                { department: 'الأطفال', patients: 15 },
+                { department: 'النساء والولادة', patients: 12 },
+                { department: 'أخرى', patients: 5 }
+            ],
+            treatmentEffectiveness: [
+                { treatment: 'المضادات الحيوية', effectiveness: 92 },
+                { treatment: 'العلاج الطبيعي', effectiveness: 87 },
+                { treatment: 'الجراحة', effectiveness: 95 },
+                { treatment: 'العلاج الكيميائي', effectiveness: 78 },
+                { treatment: 'العلاج النفسي', effectiveness: 83 }
+            ]
+        };
+
+        function createPatientVisitsChart() {
+            const container = document.getElementById('patient-visits');
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '300');
+            svg.setAttribute('viewBox', '0 0 600 300');
+
+            const data = healthcareData.patientVisits;
+            const maxVisits = Math.max(...data.map(d => d.visits));
+            const chartHeight = 200;
+            const chartWidth = 500;
+            const marginLeft = 80;
+
+            // Create gradient
+            const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+            const gradient = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+            gradient.setAttribute('id', 'healthGradient');
+            gradient.setAttribute('x1', '0%');
+            gradient.setAttribute('y1', '0%');
+            gradient.setAttribute('x2', '0%');
+            gradient.setAttribute('y2', '100%');
+
+            const stop1 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+            stop1.setAttribute('offset', '0%');
+            stop1.setAttribute('stop-color', '#ef4444');
+            stop1.setAttribute('stop-opacity', '0.8');
+
+            const stop2 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+            stop2.setAttribute('offset', '100%');
+            stop2.setAttribute('stop-color', '#ef4444');
+            stop2.setAttribute('stop-opacity', '0.1');
+
+            gradient.appendChild(stop1);
+            gradient.appendChild(stop2);
+            defs.appendChild(gradient);
+            svg.appendChild(defs);
+
+            // Create path for line chart
+            let pathData = '';
+            let areaData = '';
+            
+            data.forEach((point, index) => {
+                const x = marginLeft + (index * (chartWidth / (data.length - 1)));
+                const y = 20 + (chartHeight - (point.visits / maxVisits) * chartHeight);
+                
+                if (index === 0) {
+                    pathData += `M ${x} ${y}`;
+                    areaData += `M ${x} ${chartHeight + 20} L ${x} ${y}`;
+                } else {
+                    pathData += ` L ${x} ${y}`;
+                    areaData += ` L ${x} ${y}`;
+                }
+                
+                // Add data points
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', x);
+                circle.setAttribute('cy', y);
+                circle.setAttribute('r', '4');
+                circle.setAttribute('fill', '#ef4444');
+                svg.appendChild(circle);
+                
+                // Add value labels
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', x);
+                label.setAttribute('y', y - 10);
+                label.setAttribute('text-anchor', 'middle');
+                label.setAttribute('fill', 'var(--text-primary)');
+                label.setAttribute('font-size', '10');
+                label.textContent = point.visits;
+                svg.appendChild(label);
+                
+                // Add day labels
+                const dayLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                dayLabel.setAttribute('x', x);
+                dayLabel.setAttribute('y', chartHeight + 40);
+                dayLabel.setAttribute('text-anchor', 'middle');
+                dayLabel.setAttribute('fill', 'var(--text-secondary)');
+                dayLabel.setAttribute('font-size', '10');
+                dayLabel.textContent = point.day;
+                svg.appendChild(dayLabel);
+            });
+            
+            // Close area path
+            areaData += ` L ${marginLeft + chartWidth} ${chartHeight + 20} Z`;
+            
+            // Add area fill
+            const area = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            area.setAttribute('d', areaData);
+            area.setAttribute('fill', 'url(#healthGradient)');
+            svg.appendChild(area);
+            
+            // Add line
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            line.setAttribute('d', pathData);
+            line.setAttribute('stroke', '#ef4444');
+            line.setAttribute('stroke-width', '3');
+            line.setAttribute('fill', 'none');
+            svg.appendChild(line);
+
+            container.appendChild(svg);
+        }
+
+        function createDepartmentChart() {
+            const container = document.getElementById('department-distribution');
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '300');
+            svg.setAttribute('viewBox', '0 0 300 300');
+
+            const data = healthcareData.departmentDistribution;
+            const colors = ['#dc2626', '#ef4444', '#f87171', '#fca5a5', '#fecaca', '#fee2e2'];
+            const total = data.reduce((sum, item) => sum + item.patients, 0);
+            
+            let currentAngle = 0;
+            const centerX = 150;
+            const centerY = 150;
+            const radius = 80;
+
+            data.forEach((item, index) => {
+                const sliceAngle = (item.patients / total) * 2 * Math.PI;
+                const endAngle = currentAngle + sliceAngle;
+                
+                const x1 = centerX + radius * Math.cos(currentAngle);
+                const y1 = centerY + radius * Math.sin(currentAngle);
+                const x2 = centerX + radius * Math.cos(endAngle);
+                const y2 = centerY + radius * Math.sin(endAngle);
+                
+                const largeArcFlag = sliceAngle > Math.PI ? 1 : 0;
+                
+                const pathData = [
+                    `M ${centerX} ${centerY}`,
+                    `L ${x1} ${y1}`,
+                    `A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2}`,
+                    'Z'
+                ].join(' ');
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('fill', colors[index]);
+                path.setAttribute('stroke', 'var(--bg-secondary)');
+                path.setAttribute('stroke-width', '2');
+                svg.appendChild(path);
+                
+                // Add percentage labels
+                if (item.patients > 10) {
+                    const labelAngle = currentAngle + sliceAngle / 2;
+                    const labelX = centerX + (radius * 0.7) * Math.cos(labelAngle);
+                    const labelY = centerY + (radius * 0.7) * Math.sin(labelAngle);
+                    
+                    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    label.setAttribute('x', labelX);
+                    label.setAttribute('y', labelY);
+                    label.setAttribute('text-anchor', 'middle');
+                    label.setAttribute('fill', 'white');
+                    label.setAttribute('font-size', '12');
+                    label.setAttribute('font-weight', 'bold');
+                    label.textContent = item.patients + '%';
+                    svg.appendChild(label);
+                }
+                
+                currentAngle = endAngle;
+            });
+
+            container.appendChild(svg);
+        }
+
+        function createTreatmentChart() {
+            const container = document.getElementById('treatment-effectiveness');
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '300');
+            svg.setAttribute('viewBox', '0 0 400 300');
+
+            const data = healthcareData.treatmentEffectiveness;
+            const colors = ['#dc2626', '#ef4444', '#f87171', '#fca5a5', '#fecaca'];
+
+            data.forEach((treatment, index) => {
+                const y = 30 + index * 50;
+                const barWidth = 300;
+                const barHeight = 30;
+                const progress = treatment.effectiveness / 100;
+                
+                // Background bar
+                const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                bgRect.setAttribute('x', 80);
+                bgRect.setAttribute('y', y);
+                bgRect.setAttribute('width', barWidth);
+                bgRect.setAttribute('height', barHeight);
+                bgRect.setAttribute('fill', 'var(--bg-tertiary)');
+                bgRect.setAttribute('rx', '15');
+                svg.appendChild(bgRect);
+                
+                // Progress bar
+                const progressRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                progressRect.setAttribute('x', 80);
+                progressRect.setAttribute('y', y);
+                progressRect.setAttribute('width', barWidth * progress);
+                progressRect.setAttribute('height', barHeight);
+                progressRect.setAttribute('fill', colors[index]);
+                progressRect.setAttribute('rx', '15');
+                svg.appendChild(progressRect);
+                
+                // Treatment label
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', 70);
+                label.setAttribute('y', y + 20);
+                label.setAttribute('text-anchor', 'end');
+                label.setAttribute('fill', 'var(--text-secondary)');
+                label.setAttribute('font-size', '11');
+                label.textContent = treatment.treatment;
+                svg.appendChild(label);
+                
+                // Value label
+                const valueLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                valueLabel.setAttribute('x', 390);
+                valueLabel.setAttribute('y', y + 20);
+                valueLabel.setAttribute('text-anchor', 'start');
+                valueLabel.setAttribute('fill', 'var(--text-primary)');
+                valueLabel.setAttribute('font-size', '12');
+                valueLabel.setAttribute('font-weight', 'bold');
+                valueLabel.textContent = treatment.effectiveness + '%';
+                svg.appendChild(valueLabel);
+            });
+
+            container.appendChild(svg);
+        }
+
+        function refreshData() {
+            alert('تم تحديث بيانات المستشفى بنجاح! 🏥');
+            createPatientVisitsChart();
+            createDepartmentChart();
+            createTreatmentChart();
+        }
+
+        function exportReport() {
+            alert('سيتم تصدير التقرير الطبي كملف PDF 📄');
+        }
+
+        // Initialize dashboard
+        function initDashboard() {
+            createPatientVisitsChart();
+            createDepartmentChart();
+            createTreatmentChart();
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قوالب الصناعات - ChartLead</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Templates specific styles */
+        .templates-section {
+            margin-bottom: 4rem;
+        }
+
+        /* Industry Templates Grid */
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .template-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .template-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .template-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .template-info h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .template-info p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .template-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-tag {
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+        }
+
+        .sample-charts {
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-preview {
+            background: var(--surface-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+
+        .template-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-template {
+            flex: 1;
+            text-align: center;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Industry specific colors */
+        .banking { background: linear-gradient(135deg, #1e40af, #3b82f6); }
+        .ecommerce { background: linear-gradient(135deg, #059669, #10b981); }
+        .manufacturing { background: linear-gradient(135deg, #d97706, #f59e0b); }
+        .healthcare { background: linear-gradient(135deg, #dc2626, #ef4444); }
+        .education { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+        .technology { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+
+        /* Features Section */
+        .features-section {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .features-title {
+            text-align: center;
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .feature-icon {
+            font-size: 1.875rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1.125rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main {
+                padding: 1rem;
+            }
+            
+            .hero-title {
+                font-size: 1.875rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .templates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .template-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>� ChartLead</h1>
+                    <span class="tagline">منصة الرسوم البيانية التفاعلية</span>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="../index.html">الرئيسية</a></li>
+                        <li><a href="wizard.html">دليل الاختيار</a></li>
+                        <li><a href="compare.html">مقارنة الرسوم</a></li>
+                        <li><a href="guide.html">دليل التصميم</a></li>
+                        <li><a href="templates.html" class="active">قوالب الصناعات</a></li>
+                        <li><a href="colors.html">دليل الألوان</a></li>
+                    </ul>
+                </nav>
+                <div class="theme-toggle">
+                    <button id="themeToggle">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2 class="hero-title">
+                        قوالب الصناعات المتخصصة
+                        <span class="gradient-text">🏭</span>
+                    </h2>
+                    <p class="hero-description">
+                        قوالب متخصصة ومخصصة لكل صناعة مع بيانات نموذجية وأمثلة عملية
+                        تساعدك على البدء بسرعة في تحليل البيانات وعرض النتائج
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#templates" class="btn btn-primary">
+                            🏭 استكشف القوالب
+                        </a>
+                        <a href="#features" class="btn btn-secondary">
+                            ✨ المميزات
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="chart-preview" id="heroChart"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Templates Section -->
+    <section id="templates" class="data-types-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">القوالب المتاحة</h2>
+                <p class="section-description">
+                    اختر القالب المناسب لصناعتك وابدأ فوراً في تحليل البيانات
+                </p>
+            </div>
+            
+            <div class="templates-grid">
+                <!-- Banking Template -->
+                <div class="template-card">
+                    <div class="template-header">
+                        <div class="template-icon banking">🏦</div>
+                        <div class="template-info">
+                            <h3>البنوك والخدمات المالية</h3>
+                            <p>تحليل المخاطر والأداء المالي والاستثمارات</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-content">
+                        <p>قوالب متخصصة لتحليل البيانات المالية والمصرفية مع التركيز على إدارة المخاطر وتحليل الأداء.</p>
+                        
+                        <div class="chart-types">
+                            <span class="chart-tag">Waterfall</span>
+                            <span class="chart-tag">Risk Matrix</span>
+                            <span class="chart-tag">Portfolio Analysis</span>
+                            <span class="chart-tag">Time Series</span>
+                            <span class="chart-tag">KPI Dashboard</span>
+                        </div>
+
+                        <div class="sample-charts">
+                            <div class="chart-preview" id="banking-chart">
+                                <div style="text-align: center; color: var(--text-secondary);">
+                                    <div style="font-size: 2rem; margin-bottom: 1rem;">📈</div>
+                                    <div>مثال: تحليل أداء المحفظة الاستثمارية</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="template-actions">
+                        <button class="btn btn-primary btn-template" onclick="previewTemplate('banking')">معاينة</button>
+                        <button class="btn btn-secondary btn-template" onclick="downloadTemplate('banking')">تحميل</button>
+                    </div>
+                </div>
+
+                <!-- E-commerce Template -->
+                <div class="template-card">
+                    <div class="template-header">
+                        <div class="template-icon ecommerce">🛒</div>
+                        <div class="template-info">
+                            <h3>التجارة الإلكترونية</h3>
+                            <p>تحليل المبيعات وسلوك العملاء والأداء التجاري</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-content">
+                        <p>قوالب لتحليل بيانات التجارة الإلكترونية مع التركيز على المبيعات وتجربة العملاء والنمو.</p>
+                        
+                        <div class="chart-types">
+                            <span class="chart-tag">Sales Funnel</span>
+                            <span class="chart-tag">Customer Journey</span>
+                            <span class="chart-tag">Revenue Trends</span>
+                            <span class="chart-tag">Product Performance</span>
+                            <span class="chart-tag">Geographic Analysis</span>
+                        </div>
+
+                        <div class="sample-charts">
+                            <div class="chart-preview" id="ecommerce-chart">
+                                <div style="text-align: center; color: var(--text-secondary);">
+                                    <div style="font-size: 2rem; margin-bottom: 1rem;">🛍️</div>
+                                    <div>مثال: تحليل مسار العملاء</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="template-actions">
+                        <button class="btn btn-primary btn-template" onclick="previewTemplate('ecommerce')">معاينة</button>
+                        <button class="btn btn-secondary btn-template" onclick="downloadTemplate('ecommerce')">تحميل</button>
+                    </div>
+                </div>
+
+                <!-- Manufacturing Template -->
+                <div class="template-card">
+                    <div class="template-header">
+                        <div class="template-icon manufacturing">⚙️</div>
+                        <div class="template-info">
+                            <h3>التصنيع والإنتاج</h3>
+                            <p>تحليل الإنتاجية والجودة وسلسلة التوريد</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-content">
+                        <p>قوالب متخصصة لتحليل بيانات التصنيع مع التركيز على الكفاءة والجودة وإدارة المخزون.</p>
+                        
+                        <div class="chart-types">
+                            <span class="chart-tag">Production KPIs</span>
+                            <span class="chart-tag">Quality Control</span>
+                            <span class="chart-tag">Supply Chain</span>
+                            <span class="chart-tag">Equipment Efficiency</span>
+                            <span class="chart-tag">Cost Analysis</span>
+                        </div>
+
+                        <div class="sample-charts">
+                            <div class="chart-preview" id="manufacturing-chart">
+                                <div style="text-align: center; color: var(--text-secondary);">
+                                    <div style="font-size: 2rem; margin-bottom: 1rem;">⚡</div>
+                                    <div>مثال: مؤشرات الأداء الإنتاجي</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="template-actions">
+                        <button class="btn btn-primary btn-template" onclick="previewTemplate('manufacturing')">معاينة</button>
+                        <button class="btn btn-secondary btn-template" onclick="downloadTemplate('manufacturing')">تحميل</button>
+                    </div>
+                </div>
+
+                <!-- Healthcare Template -->
+                <div class="template-card">
+                    <div class="template-header">
+                        <div class="template-icon healthcare">🏥</div>
+                        <div class="template-info">
+                            <h3>الرعاية الصحية</h3>
+                            <p>تحليل البيانات الطبية والأداء الصحي</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-content">
+                        <p>قوالب لتحليل البيانات الصحية مع التركيز على سلامة المرضى وجودة الرعاية والكفاءة التشغيلية.</p>
+                        
+                        <div class="chart-types">
+                            <span class="chart-tag">Patient Analytics</span>
+                            <span class="chart-tag">Clinical Outcomes</span>
+                            <span class="chart-tag">Resource Utilization</span>
+                            <span class="chart-tag">Epidemiological</span>
+                            <span class="chart-tag">Treatment Effectiveness</span>
+                        </div>
+
+                        <div class="sample-charts">
+                            <div class="chart-preview" id="healthcare-chart">
+                                <div style="text-align: center; color: var(--text-secondary);">
+                                    <div style="font-size: 2rem; margin-bottom: 1rem;">💊</div>
+                                    <div>مثال: تحليل نتائج العلاج</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="template-actions">
+                        <button class="btn btn-primary btn-template" onclick="previewTemplate('healthcare')">معاينة</button>
+                        <button class="btn btn-secondary btn-template" onclick="downloadTemplate('healthcare')">تحميل</button>
+                    </div>
+                </div>
+
+                <!-- Education Template -->
+                <div class="template-card">
+                    <div class="template-header">
+                        <div class="template-icon education">🎓</div>
+                        <div class="template-info">
+                            <h3>التعليم والتدريب</h3>
+                            <p>تحليل الأداء الأكاديمي وإدارة التعلم</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-content">
+                        <p>قوالب لتحليل البيانات التعليمية مع التركيز على الأداء الأكاديمي وفعالية التدريس والنتائج التعليمية.</p>
+                        
+                        <div class="chart-types">
+                            <span class="chart-tag">Student Performance</span>
+                            <span class="chart-tag">Learning Analytics</span>
+                            <span class="chart-tag">Course Effectiveness</span>
+                            <span class="chart-tag">Graduation Rates</span>
+                            <span class="chart-tag">Assessment Results</span>
+                        </div>
+
+                        <div class="sample-charts">
+                            <div class="chart-preview" id="education-chart">
+                                <div style="text-align: center; color: var(--text-secondary);">
+                                    <div style="font-size: 2rem; margin-bottom: 1rem;">📚</div>
+                                    <div>مثال: تحليل الأداء الأكاديمي</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="template-actions">
+                        <button class="btn btn-primary btn-template" onclick="previewTemplate('education')">معاينة</button>
+                        <button class="btn btn-secondary btn-template" onclick="downloadTemplate('education')">تحميل</button>
+                    </div>
+                </div>
+
+                <!-- Technology Template -->
+                <div class="template-card">
+                    <div class="template-header">
+                        <div class="template-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">💻</div>
+                        <div class="template-info">
+                            <h3>التكنولوجيا والبرمجيات</h3>
+                            <p>تحليل الأداء التقني ومقاييس المنتج</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-content">
+                        <p>قوالب لتحليل بيانات التكنولوجيا مع التركيز على أداء التطبيقات ومشاركة المستخدمين والنمو التقني.</p>
+                        
+                        <div class="chart-types">
+                            <span class="chart-tag">User Analytics</span>
+                            <span class="chart-tag">System Performance</span>
+                            <span class="chart-tag">Feature Adoption</span>
+                            <span class="chart-tag">Bug Tracking</span>
+                            <span class="chart-tag">DevOps Metrics</span>
+                        </div>
+
+                        <div class="sample-charts">
+                            <div class="chart-preview" id="technology-chart">
+                                <div style="text-align: center; color: var(--text-secondary);">
+                                    <div style="font-size: 2rem; margin-bottom: 1rem;">📱</div>
+                                    <div>مثال: تحليل استخدام التطبيق</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="template-actions">
+                        <button class="btn btn-primary btn-template" onclick="previewTemplate('technology')">معاينة</button>
+                        <button class="btn btn-secondary btn-template" onclick="downloadTemplate('technology')">تحميل</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="quick-access-section">
+        <div class="container">
+            <h2 class="section-title">مميزات القوالب</h2>
+            <div class="quick-access-grid">
+                <div class="quick-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>مخصصة للصناعة</h3>
+                    <p>كل قالب مصمم خصيصاً لمتطلبات الصناعة مع مؤشرات الأداء المناسبة</p>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">📊</div>
+                    <h3>بيانات نموذجية</h3>
+                    <p>تتضمن بيانات نموذجية واقعية لتسهيل البدء والتجريب</p>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">🔧</div>
+                    <h3>قابلة للتخصيص</h3>
+                    <p>يمكن تعديل جميع العناصر والألوان والبيانات حسب احتياجاتك</p>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">⚡</div>
+                    <h3>سرعة التطبيق</h3>
+                    <p>ابدأ فوراً دون الحاجة لتصميم الرسوم من الصفر</p>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">📱</div>
+                    <h3>متجاوبة</h3>
+                    <p>تعمل بشكل مثالي على جميع الأجهزة والشاشات</p>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">🎨</div>
+                    <h3>تصميم احترافي</h3>
+                    <p>تصميمات عصرية وجذابة تناسب البيئة المهنية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">قوالب صناعية</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">نوع رسم بياني</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">قابلة للتخصيص</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">دقائق للبدء</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>� ChartLead</h3>
+                    <p>منصة تفاعلية لاختيار وتصميم الرسوم البيانية المثالية</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>الصفحات</h4>
+                        <ul>
+                            <li><a href="wizard.html">دليل الاختيار</a></li>
+                            <li><a href="compare.html">مقارنة الرسوم</a></li>
+                            <li><a href="guide.html">دليل التصميم</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h4>الموارد</h4>
+                        <ul>
+                            <li><a href="templates.html">قوالب الصناعات</a></li>
+                            <li><a href="colors.html">دليل الألوان</a></li>
+                            <li><a href="../data/">بيانات العينة</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ChartLead - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/charts.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        // Template functionality specific to this page
+        
+        // Template preview functionality
+        function previewTemplate(industry) {
+            const templateUrls = {
+                'banking': '../templates/banking/dashboard.html',
+                'ecommerce': '../templates/ecommerce/dashboard.html',
+                'manufacturing': '../templates/manufacturing/dashboard.html',
+                'healthcare': '../templates/healthcare/dashboard.html',
+                'education': '../templates/education/dashboard.html',
+                'technology': '../templates/technology/dashboard.html'
+            };
+
+            const url = templateUrls[industry];
+            if (url) {
+                // Open template in new window/tab
+                window.open(url, '_blank', 'width=1200,height=800,scrollbars=yes,resizable=yes');
+            }
+        }
+
+        // Template download functionality
+        function downloadTemplate(industry) {
+            const templateInfo = {
+                'banking': {
+                    name: 'قالب البنوك والخدمات المالية',
+                    files: ['dashboard.html', 'sample-data.json', 'styling-guide.css'],
+                    size: '245 KB'
+                },
+                'ecommerce': {
+                    name: 'قالب التجارة الإلكترونية',
+                    files: ['dashboard.html', 'sample-data.json', 'styling-guide.css'],
+                    size: '189 KB'
+                },
+                'manufacturing': {
+                    name: 'قالب التصنيع والإنتاج',
+                    files: ['dashboard.html', 'sample-data.json', 'styling-guide.css'],
+                    size: '156 KB'
+                },
+                'healthcare': {
+                    name: 'قالب الرعاية الصحية',
+                    files: ['dashboard.html', 'sample-data.json', 'styling-guide.css'],
+                    size: '203 KB'
+                },
+                'education': {
+                    name: 'قالب التعليم والتدريب',
+                    files: ['dashboard.html', 'sample-data.json', 'styling-guide.css'],
+                    size: '175 KB'
+                },
+                'technology': {
+                    name: 'قالب التكنولوجيا والبرمجيات',
+                    files: ['dashboard.html', 'sample-data.json', 'styling-guide.css'],
+                    size: '198 KB'
+                }
+            };
+
+            // Simulate download with success message
+            alert(`تم بدء تحميل ${templateInfo[industry]?.name || 'القالب'} بنجاح! 📦`);
+        }
+
+        // Create sample charts for each industry
+        function createSampleCharts() {
+            const industries = ['banking', 'ecommerce', 'manufacturing', 'healthcare', 'education', 'technology'];
+            
+            industries.forEach(industry => {
+                const container = document.getElementById(`${industry}-chart`);
+                if (container) {
+                    createIndustryChart(container, industry);
+                }
+            });
+        }
+
+        function createIndustryChart(container, industry) {
+            // Clear container
+            container.innerHTML = '';
+            
+            // Create SVG
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '180');
+            svg.setAttribute('viewBox', '0 0 300 180');
+            
+            // Industry-specific data and colors
+            const industryData = {
+                banking: {
+                    data: [65, 45, 80, 55, 70],
+                    colors: ['#1e40af', '#3b82f6', '#60a5fa', '#93c5fd', '#dbeafe'],
+                    type: 'line'
+                },
+                ecommerce: {
+                    data: [30, 45, 60, 75, 90],
+                    colors: ['#059669', '#10b981', '#34d399', '#6ee7b7', '#a7f3d0'],
+                    type: 'bar'
+                },
+                manufacturing: {
+                    data: [85, 78, 92, 88, 95],
+                    colors: ['#d97706', '#f59e0b', '#fbbf24', '#fcd34d', '#fde68a'],
+                    type: 'bar'
+                },
+                healthcare: {
+                    data: [70, 65, 75, 80, 85],
+                    colors: ['#dc2626', '#ef4444', '#f87171', '#fca5a5', '#fecaca'],
+                    type: 'line'
+                },
+                education: {
+                    data: [60, 70, 75, 85, 90],
+                    colors: ['#7c3aed', '#8b5cf6', '#a78bfa', '#c4b5fd', '#ddd6fe'],
+                    type: 'bar'
+                },
+                technology: {
+                    data: [40, 55, 70, 85, 95],
+                    colors: ['#6366f1', '#8b5cf6', '#a855f7', '#c084fc', '#d8b4fe'],
+                    type: 'line'
+                }
+            };
+
+            const config = industryData[industry];
+            if (!config) return;
+
+            if (config.type === 'bar') {
+                createBarChart(svg, config.data, config.colors);
+            } else {
+                createLineChart(svg, config.data, config.colors[0]);
+            }
+            
+            container.appendChild(svg);
+        }
+
+        function createBarChart(svg, data, colors) {
+            const barWidth = 40;
+            const maxHeight = 120;
+            const maxValue = Math.max(...data);
+            
+            data.forEach((value, index) => {
+                const barHeight = (value / maxValue) * maxHeight;
+                const x = 30 + index * 50;
+                const y = 140 - barHeight;
+                
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', x);
+                rect.setAttribute('y', y);
+                rect.setAttribute('width', barWidth);
+                rect.setAttribute('height', barHeight);
+                rect.setAttribute('fill', colors[index % colors.length]);
+                rect.setAttribute('rx', '4');
+                
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', x + barWidth/2);
+                text.setAttribute('y', y - 5);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('fill', 'var(--text-primary)');
+                text.setAttribute('font-size', '10');
+                text.textContent = value;
+                
+                svg.appendChild(rect);
+                svg.appendChild(text);
+            });
+        }
+
+        function createLineChart(svg, data, color) {
+            const maxHeight = 120;
+            const maxValue = Math.max(...data);
+            let pathData = '';
+            
+            data.forEach((value, index) => {
+                const x = 30 + index * 50;
+                const y = 140 - (value / maxValue) * maxHeight;
+                
+                if (index === 0) {
+                    pathData += `M ${x} ${y}`;
+                } else {
+                    pathData += ` L ${x} ${y}`;
+                }
+                
+                // Add data points
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', x);
+                circle.setAttribute('cy', y);
+                circle.setAttribute('r', '4');
+                circle.setAttribute('fill', color);
+                
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', x);
+                text.setAttribute('y', y - 10);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('fill', 'var(--text-primary)');
+                text.setAttribute('font-size', '10');
+                text.textContent = value;
+                
+                svg.appendChild(circle);
+                svg.appendChild(text);
+            });
+            
+            // Add line path
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', pathData);
+            path.setAttribute('stroke', color);
+            path.setAttribute('stroke-width', '2');
+            path.setAttribute('fill', 'none');
+            
+            svg.appendChild(path);
+        }
+
+        // Initialize page-specific functionality
+        function initializeTemplatesPage() {
+            createSampleCharts();
+            
+            // Create hero chart
+            const heroContainer = document.getElementById('heroChart');
+            if (heroContainer) {
+                createIndustryChart(heroContainer, 'banking');
+            }
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTemplatesPage();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل التصميم - ChartLead</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Essential CSS Variables */
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --border-color: #475569;
+            --chart-bg: #1e293b;
+            --accent-color: #374151;
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-1: 0.25rem;
+            --spacing-2: 0.5rem;
+            --spacing-3: 0.75rem;
+            --spacing-4: 1rem;
+            --spacing-6: 1.5rem;
+            --spacing-8: 2rem;
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #e2e8f0;
+            --chart-bg: #ffffff;
+        }
+
+        /* Guide-specific styles */
+        .guide-nav-section {
+            padding: var(--spacing-xl) 0;
+            background: var(--bg-secondary);
+        }
+
+        .guide-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        /* Vertical layout for principle cards */
+        .principles-grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-lg);
+        }
+
+        .guide-nav-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all var(--transition-normal);
+            display: block;
+        }
+
+        .guide-nav-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .guide-nav-card .card-icon {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .guide-nav-card h3 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .guide-nav-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .section {
+            padding: var(--spacing-xl) 0;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+
+        .principle-card {
+            background: var(--bg-primary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+            height: 100%;
+        }
+
+        .mistake-card {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+            border: 1px solid var(--error-color);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            height: 100%;
+        }
+
+        .mistake-title {
+            color: var(--error-color);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .solution {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+            border: 1px solid var(--success-color);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin-top: var(--spacing-md);
+        }
+
+        .solution-title {
+            color: var(--success-color);
+            font-weight: bold;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .example-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .example-box {
+            background: var(--bg-primary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            border: 2px solid;
+            text-align: center;
+        }
+
+        .good-example {
+            border-color: var(--success-color);
+        }
+
+        .bad-example {
+            border-color: var(--error-color);
+        }
+
+        .example-title {
+            font-weight: bold;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .good-example .example-title {
+            color: var(--success-color);
+        }
+
+        .bad-example .example-title {
+            color: var(--error-color);
+        }
+
+        .chart-example {
+            min-height: 200px;
+            background: var(--chart-bg);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-md) 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checklist {
+            background: var(--bg-tertiary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            margin-top: var(--spacing-lg);
+        }
+
+        .checklist ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: var(--spacing-sm) 0;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .checklist li::before {
+            content: "✓";
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+
+        .color-swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+        }
+
+        .interactive-demo {
+            background: var(--bg-tertiary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .demo-button {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .demo-button:hover,
+        .demo-button.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .guide-nav-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .example-container {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-controls {
+                justify-content: center;
+            }
+
+            .guide-nav-card {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>� ChartLead</h1>
+                    <span class="tagline">منصة الرسوم البيانية التفاعلية</span>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="../index.html">الرئيسية</a></li>
+                        <li><a href="wizard.html">دليل الاختيار</a></li>
+                        <li><a href="compare.html">مقارنة الرسوم</a></li>
+                        <li><a href="guide.html" class="active">دليل التصميم</a></li>
+                        <li><a href="templates.html">قوالب الصناعات</a></li>
+                        <li><a href="colors.html">دليل الألوان</a></li>
+                    </ul>
+                </nav>
+                <div class="theme-toggle">
+                    <button id="themeToggle">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2 class="hero-title">
+                        دليل التصميم والممارسات 
+                        <span class="gradient-text">الأفضل</span>
+                    </h2>
+                    <p class="hero-description">
+                        تعلم كيفية إنشاء رسوم بيانية فعالة وجذابة مع أفضل الممارسات 
+                        في التصميم وأمثلة تفاعلية لتجنب الأخطاء الشائعة
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#principles" class="btn btn-primary">
+                            🎯 المبادئ الأساسية
+                        </a>
+                        <a href="#common-mistakes" class="btn btn-secondary">
+                            ⚠️ أخطاء شائعة
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="chart-preview" id="heroChart"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Navigation -->
+        <section class="guide-nav-section">
+            <div class="section-header">
+                <h2 class="section-title">أقسام الدليل</h2>
+                <p class="section-description">اختر القسم الذي تريد التعلم عنه</p>
+            </div>
+            <div class="guide-nav-grid">
+                <a href="#principles" class="guide-nav-card nav-link">
+                    <div class="card-icon">🎯</div>
+                    <h3>المبادئ الأساسية</h3>
+                    <p>الوضوح، البساطة، ودقة البيانات</p>
+                </a>
+                <a href="#chart-selection" class="guide-nav-card nav-link">
+                    <div class="card-icon">📈</div>
+                    <h3>اختيار الرسم المناسب</h3>
+                    <p>دليل تفاعلي للاختيار الصحيح</p>
+                </a>
+                <a href="#design-guidelines" class="guide-nav-card nav-link">
+                    <div class="card-icon">🎨</div>
+                    <h3>إرشادات التصميم</h3>
+                    <p>التناسب، الخطوط، والتجاوب</p>
+                </a>
+                <a href="#common-mistakes" class="guide-nav-card nav-link">
+                    <div class="card-icon">⚠️</div>
+                    <h3>أخطاء شائعة</h3>
+                    <p>تجنب الأخطاء الشائعة في التصميم</p>
+                </a>
+                <a href="#color-guide" class="guide-nav-card nav-link">
+                    <div class="card-icon">🎨</div>
+                    <h3>دليل الألوان</h3>
+                    <p>اختيار ألوان مناسبة وفعالة</p>
+                </a>
+                <a href="#accessibility" class="guide-nav-card nav-link">
+                    <div class="card-icon">♿</div>
+                    <h3>إمكانية الوصول</h3>
+                    <p>تصميم شامل للجميع</p>
+                </a>
+            </div>
+        </section>
+        <!-- Basic Principles -->
+        <section id="principles" class="section fade-in-on-scroll">
+            <div class="section-header">
+                <h2 class="section-title">🎯 المبادئ الأساسية لتصميم الرسوم البيانية</h2>
+                <p class="section-description">القواعد الذهبية لإنشاء رسوم بيانية فعالة ومؤثرة</p>
+            </div>
+            
+            <div class="principles-grid">
+                <div class="data-type-card principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h3 class="card-title">الوضوح والبساطة</h3>
+                    </div>
+                    <p class="card-description">الهدف الأساسي من أي رسم بياني هو توصيل المعلومة بوضوح. تجنب التعقيد غير الضروري.</p>
+                    
+                    <div class="example-container">
+                        <div class="example-box good-example">
+                            <div class="example-title">✅ مثال جيد</div>
+                            <div class="chart-example" id="simple-good"></div>
+                            <p>رسم بسيط وواضح مع تسميات مفهومة</p>
+                        </div>
+                        <div class="example-box bad-example">
+                            <div class="example-title">❌ مثال سيء</div>
+                            <div class="chart-example" id="simple-bad"></div>
+                            <p>رسم معقد مع تأثيرات مشتتة للانتباه</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-type-card principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <h3 class="card-title">دقة البيانات</h3>
+                    </div>
+                    <p class="card-description">يجب أن تعكس الرسوم البيانية البيانات بدقة دون تشويه أو تضليل.</p>
+                    
+                    <div class="checklist">
+                        <h5>قائمة التحقق:</h5>
+                        <ul>
+                            <li>استخدم مقاييس مناسبة ومتسقة</li>
+                            <li>ابدأ المحاور من الصفر عند الحاجة</li>
+                            <li>تجنب التلاعب بالنسب البصرية</li>
+                            <li>اذكر مصدر البيانات وتاريخها</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="data-type-card principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎨</div>
+                        <h3 class="card-title">التصميم البصري المتسق</h3>
+                    </div>
+                    <p class="card-description">استخدم نظام ألوان متسق ونمط تصميم موحد عبر جميع الرسوم.</p>
+                    
+                    <div class="color-palette">
+                        <div class="color-swatch" style="background-color: #3b82f6;" title="الأزرق الأساسي"></div>
+                        <div class="color-swatch" style="background-color: #10b981;" title="الأخضر للنجاح"></div>
+                        <div class="color-swatch" style="background-color: #f59e0b;" title="الأصفر للتحذير"></div>
+                        <div class="color-swatch" style="background-color: #ef4444;" title="الأحمر للخطر"></div>
+                        <div class="color-swatch" style="background-color: #8b5cf6;" title="البنفسجي للمعلومات"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Selection -->
+        <section id="chart-selection" class="section fade-in-on-scroll">
+            <div class="section-header">
+                <h2 class="section-title">📈 اختيار نوع الرسم المناسب</h2>
+                <p class="section-description">دليل تفاعلي لاختيار الرسم الأمثل لبياناتك</p>
+            </div>
+            
+            <div class="data-type-card">
+                <div class="interactive-demo">
+                    <h3>🎮 عرض تفاعلي - نفس البيانات، رسوم مختلفة</h3>
+                    <div class="demo-controls">
+                        <button class="demo-button active" data-chart="bar">رسم أعمدة</button>
+                        <button class="demo-button" data-chart="line">رسم خطي</button>
+                        <button class="demo-button" data-chart="pie">رسم دائري</button>
+                        <button class="demo-button" data-chart="area">رسم مساحي</button>
+                    </div>
+                    <div class="chart-example" id="interactive-chart" style="min-height: 300px;"></div>
+                    <div id="chart-explanation" class="card-description">
+                        <strong>رسم الأعمدة:</strong> مثالي لمقارنة القيم المختلفة. يظهر الفروق بوضوح ويسهل القراءة.
+                    </div>
+                </div>
+
+                <div class="principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔍</div>
+                        <h3 class="card-title">دليل الاختيار السريع</h3>
+                    </div>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: var(--spacing-md);">
+                        <thead>
+                            <tr style="background: var(--bg-tertiary);">
+                                <th style="padding: var(--spacing-md); border: 1px solid var(--border-color);">نوع البيانات</th>
+                                <th style="padding: var(--spacing-md); border: 1px solid var(--border-color);">الهدف</th>
+                                <th style="padding: var(--spacing-md); border: 1px solid var(--border-color);">الرسم المناسب</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">فئوية</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">مقارنة</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">أعمدة، أعمدة أفقية</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">زمنية</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">اتجاه</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">خطي، مساحي</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">أجزاء من كل</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">نسب</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">دائري، شريطي مكدس</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">متغيرين</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">علاقة</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--border-color);">تشتت، فقاعي</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Design Guidelines -->
+        <section id="design-guidelines" class="section fade-in-on-scroll">
+            <div class="section-header">
+                <h2 class="section-title">🎨 إرشادات التصميم</h2>
+                <p class="section-description">القواعد الأساسية لتصميم رسوم بيانية احترافية</p>
+            </div>
+            
+            <div class="data-types-grid">
+                <div class="data-type-card principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">📏</div>
+                        <h3 class="card-title">التناسب والحجم</h3>
+                    </div>
+                    <ul class="card-description">
+                        <li><strong>النسبة الذهبية:</strong> استخدم نسبة 16:10 أو 4:3 للرسوم الأفقية</li>
+                        <li><strong>الهوامش:</strong> اترك مساحة كافية حول الرسم (15-20% من الحجم الكلي)</li>
+                        <li><strong>حجم الخط:</strong> لا يقل عن 12pt للعناوين و 10pt للتسميات</li>
+                    </ul>
+                </div>
+
+                <div class="data-type-card principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔤</div>
+                        <h3 class="card-title">الطباعة والنصوص</h3>
+                    </div>
+                    <ul class="card-description">
+                        <li><strong>خطوط واضحة:</strong> استخدم خطوط sans-serif للرسوم الرقمية</li>
+                        <li><strong>تسلسل هرمي:</strong> العنوان الرئيسي > عناوين المحاور > التسميات > القيم</li>
+                        <li><strong>التباين:</strong> تأكد من وضوح النص على الخلفية</li>
+                    </ul>
+                </div>
+
+                <div class="data-type-card principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">📱</div>
+                        <h3 class="card-title">التصميم المتجاوب</h3>
+                    </div>
+                    <div class="interactive-demo">
+                        <h5>اختبر كيف يبدو رسمك على أحجام مختلفة:</h5>
+                        <div class="demo-controls">
+                            <button class="demo-button active" data-size="desktop">💻 سطح المكتب</button>
+                            <button class="demo-button" data-size="tablet">📱 تابلت</button>
+                            <button class="demo-button" data-size="mobile">📱 هاتف</button>
+                        </div>
+                        <div class="chart-example" id="responsive-demo" style="min-height: 250px; transition: all 0.3s ease;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Common Mistakes -->
+        <section id="common-mistakes" class="section fade-in-on-scroll">
+            <div class="section-header">
+                <h2 class="section-title">⚠️ أخطاء شائعة يجب تجنبها</h2>
+                <p class="section-description">تعلم من الأخطاء الشائعة وكيفية تجنبها</p>
+            </div>
+            
+            <div class="data-types-grid">
+                <div class="data-type-card mistake-card">
+                    <div class="card-header">
+                        <div class="card-icon">❌</div>
+                        <h3 class="mistake-title">استخدام الرسم الدائري لأكثر من 7 فئات</h3>
+                    </div>
+                    <p class="card-description">الرسوم الدائرية تصبح صعبة القراءة عند وجود فئات كثيرة.</p>
+                    <div class="solution">
+                        <div class="solution-title">💡 الحل:</div>
+                        <p>استخدم رسم الأعمدة أو اجمع الفئات الصغيرة في "أخرى".</p>
+                    </div>
+                </div>
+
+                <div class="data-type-card mistake-card">
+                    <div class="card-header">
+                        <div class="card-icon">❌</div>
+                        <h3 class="mistake-title">عدم البدء من الصفر في المحور الصادي</h3>
+                    </div>
+                    <p class="card-description">يمكن أن يضلل المشاهدين ويبالغ في الفروق.</p>
+                    <div class="solution">
+                        <div class="solution-title">💡 الحل:</div>
+                        <p>ابدأ من الصفر أو أشر بوضوح لنقطة البداية المختلفة.</p>
+                    </div>
+                </div>
+
+                <div class="data-type-card mistake-card">
+                    <div class="card-header">
+                        <div class="card-icon">❌</div>
+                        <h3 class="mistake-title">استخدام ألوان كثيرة ومتضاربة</h3>
+                    </div>
+                    <p class="card-description">يشتت الانتباه ويصعب التمييز بين العناصر.</p>
+                    <div class="solution">
+                        <div class="solution-title">💡 الحل:</div>
+                        <p>استخدم palette محدود (3-5 ألوان) متناسق مع هوية العلامة التجارية.</p>
+                    </div>
+                </div>
+
+                <div class="data-type-card mistake-card">
+                    <div class="card-header">
+                        <div class="card-icon">❌</div>
+                        <h3 class="mistake-title">عدم وجود عنوان واضح</h3>
+                    </div>
+                    <p class="card-description">يترك المشاهد محتاراً حول موضوع الرسم.</p>
+                    <div class="solution">
+                        <div class="solution-title">💡 الحل:</div>
+                        <p>أضف عنوان وصفي يوضح ما يظهره الرسم وأضف وحدات القياس.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Guide -->
+        <section id="color-guide" class="section fade-in-on-scroll">
+            <div class="section-header">
+                <h2 class="section-title">🎨 دليل الألوان</h2>
+                <p class="section-description">اختيار الألوان المناسبة لرسوماتك البيانية</p>
+            </div>
+            
+            <div class="data-types-grid">
+                <div class="data-type-card principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎨</div>
+                        <h3 class="card-title">نظرية الألوان للرسوم البيانية</h3>
+                    </div>
+                    
+                    <div class="interactive-demo">
+                        <h5>جرب أنظمة ألوان مختلفة:</h5>
+                        <div class="demo-controls">
+                            <button class="demo-button active" data-palette="professional">احترافي</button>
+                            <button class="demo-button" data-palette="warm">دافئ</button>
+                            <button class="demo-button" data-palette="cool">بارد</button>
+                            <button class="demo-button" data-palette="colorblind">صديق لعمى الألوان</button>
+                        </div>
+                        <div class="chart-example" id="color-demo" style="min-height: 250px;"></div>
+                    </div>
+                </div>
+
+                <div class="data-type-card principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h3 class="card-title">اختيار الألوان حسب السياق</h3>
+                    </div>
+                    <ul class="card-description">
+                        <li><strong>الأحمر:</strong> تحذيرات، انخفاض، خسائر، أولوية عالية</li>
+                        <li><strong>الأخضر:</strong> نجاح، نمو، أرباح، موافقة</li>
+                        <li><strong>الأزرق:</strong> ثقة، استقرار، معلومات، احترافية</li>
+                        <li><strong>الأصفر:</strong> تنبيه، انتباه، تحذير خفيف</li>
+                        <li><strong>الرمادي:</strong> حياد، خمول، بيانات ثانوية</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accessibility -->
+        <section id="accessibility" class="section fade-in-on-scroll">
+            <div class="section-header">
+                <h2 class="section-title">♿ إمكانية الوصول</h2>
+                <p class="section-description">تصميم شامل يمكن الجميع من الوصول إليه</p>
+            </div>
+            
+            <div class="data-types-grid">
+                <div class="data-type-card principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">👁️</div>
+                        <h3 class="card-title">عمى الألوان</h3>
+                    </div>
+                    <p class="card-description">8% من الرجال و 0.5% من النساء يعانون من عمى الألوان.</p>
+                    <ul class="card-description">
+                        <li>لا تعتمد على الألوان فقط لتوصيل المعلومة</li>
+                        <li>استخدم أنماط أو أشكال مختلفة</li>
+                        <li>اختبر رسوماتك بمحاكي عمى الألوان</li>
+                    </ul>
+                </div>
+
+                <div class="data-type-card principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">📱</div>
+                        <h3 class="card-title">قارئات الشاشة</h3>
+                    </div>
+                    <ul class="card-description">
+                        <li>أضف نص بديل وصفي للرسوم</li>
+                        <li>وفر جداول البيانات كبديل</li>
+                        <li>استخدم تسميات واضحة ومعبرة</li>
+                    </ul>
+                </div>
+
+                <div class="data-type-card principle-card">
+                    <div class="card-header">
+                        <div class="card-icon">✅</div>
+                        <h3 class="card-title">قائمة فحص إمكانية الوصول</h3>
+                    </div>
+                    <div class="checklist">
+                        <ul>
+                            <li>تباين ألوان كافي (4.5:1 على الأقل)</li>
+                            <li>نص بديل للرسوم</li>
+                            <li>إمكانية التنقل بالكيبورد</li>
+                            <li>أحجام خطوط قابلة للقراءة</li>
+                            <li>عدم الاعتماد على الألوان فقط</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>� ChartLead</h3>
+                    <p>دليلك الشامل لتصميم رسوم بيانية فعالة</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>الصفحات</h4>
+                        <ul>
+                            <li><a href="../index.html">الصفحة الرئيسية</a></li>
+                            <li><a href="wizard.html">دليل الاختيار</a></li>
+                            <li><a href="compare.html">مقارنة الرسوم</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h4>الموارد</h4>
+                        <ul>
+                            <li><a href="templates.html">قوالب الصناعات</a></li>
+                            <li><a href="colors.html">دليل الألوان</a></li>
+                            <li><a href="../data/">بيانات العينة</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ChartLead - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/charts.js"></script>
+    <script>
+        // Simplified and stable Guide App
+        let guideApp = null;
+        let chartsReady = false;
+
+        // Simple chart creation functions that work without external dependencies
+        function createSimpleChart(container, type, data) {
+            if (!container) return;
+            
+            container.innerHTML = '';
+            const canvas = document.createElement('div');
+            canvas.style.cssText = `
+                width: 100%;
+                height: 200px;
+                background: var(--chart-bg, #1e293b);
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid var(--border-color, #475569);
+                position: relative;
+                overflow: hidden;
+            `;
+
+            // Create basic SVG chart
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '100%');
+            svg.setAttribute('viewBox', '0 0 300 200');
+            
+            canvas.appendChild(svg);
+            container.appendChild(canvas);
+
+            // Draw based on type
+            switch(type) {
+                case 'bar':
+                    drawSimpleBarChart(svg, data || [30, 45, 35, 50, 25]);
+                    break;
+                case 'line':
+                    drawSimpleLineChart(svg, data || [20, 35, 25, 45, 40, 50]);
+                    break;
+                case 'pie':
+                    drawSimplePieChart(svg, data || [30, 25, 20, 15, 10]);
+                    break;
+                default:
+                    drawPlaceholder(svg, type);
+            }
+        }
+
+        function drawSimpleBarChart(svg, data) {
+            const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+            const maxValue = Math.max(...data);
+            const barWidth = 250 / data.length * 0.8;
+            const spacing = 250 / data.length;
+
+            data.forEach((value, i) => {
+                const barHeight = (value / maxValue) * 120;
+                const x = 25 + i * spacing + (spacing - barWidth) / 2;
+                const y = 160 - barHeight;
+                
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', x);
+                rect.setAttribute('y', y);
+                rect.setAttribute('width', barWidth);
+                rect.setAttribute('height', barHeight);
+                rect.setAttribute('fill', colors[i % colors.length]);
+                rect.setAttribute('rx', '2');
+                svg.appendChild(rect);
+
+                // Value label
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', x + barWidth/2);
+                text.setAttribute('y', y - 5);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('font-size', '12');
+                text.setAttribute('fill', '#f8fafc');
+                text.textContent = value;
+                svg.appendChild(text);
+            });
+        }
+
+        function drawSimpleLineChart(svg, data) {
+            const color = '#3b82f6';
+            const maxValue = Math.max(...data);
+            const minValue = Math.min(...data);
+            const range = maxValue - minValue || 1;
+
+            let pathData = '';
+            data.forEach((value, i) => {
+                const x = 25 + (i * 250 / (data.length - 1));
+                const y = 160 - ((value - minValue) / range) * 120;
+                
+                if (i === 0) {
+                    pathData += `M ${x} ${y}`;
+                } else {
+                    pathData += ` L ${x} ${y}`;
+                }
+                
+                // Point
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', x);
+                circle.setAttribute('cy', y);
+                circle.setAttribute('r', '3');
+                circle.setAttribute('fill', color);
+                svg.appendChild(circle);
+            });
+            
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', pathData);
+            path.setAttribute('stroke', color);
+            path.setAttribute('stroke-width', '2');
+            path.setAttribute('fill', 'none');
+            svg.appendChild(path);
+        }
+
+        function drawSimplePieChart(svg, data) {
+            const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+            const total = data.reduce((sum, val) => sum + val, 0);
+            const centerX = 150, centerY = 100, radius = 60;
+            
+            let currentAngle = -Math.PI / 2;
+
+            data.forEach((value, i) => {
+                const percentage = value / total;
+                const angle = percentage * 2 * Math.PI;
+                const endAngle = currentAngle + angle;
+                
+                const x1 = centerX + radius * Math.cos(currentAngle);
+                const y1 = centerY + radius * Math.sin(currentAngle);
+                const x2 = centerX + radius * Math.cos(endAngle);
+                const y2 = centerY + radius * Math.sin(endAngle);
+                
+                const largeArcFlag = angle > Math.PI ? 1 : 0;
+                
+                const pathData = [
+                    `M ${centerX} ${centerY}`,
+                    `L ${x1} ${y1}`,
+                    `A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2}`,
+                    'Z'
+                ].join(' ');
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('fill', colors[i % colors.length]);
+                path.setAttribute('stroke', '#1e293b');
+                path.setAttribute('stroke-width', '1');
+                svg.appendChild(path);
+                
+                currentAngle = endAngle;
+            });
+        }
+
+        function drawPlaceholder(svg, type) {
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('x', '75');
+            rect.setAttribute('y', '60');
+            rect.setAttribute('width', '150');
+            rect.setAttribute('height', '80');
+            rect.setAttribute('fill', '#374151');
+            rect.setAttribute('stroke', '#6b7280');
+            rect.setAttribute('stroke-width', '2');
+            rect.setAttribute('stroke-dasharray', '5,5');
+            rect.setAttribute('rx', '8');
+            svg.appendChild(rect);
+            
+            const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            text.setAttribute('x', '150');
+            text.setAttribute('y', '105');
+            text.setAttribute('text-anchor', 'middle');
+            text.setAttribute('font-size', '14');
+            text.setAttribute('fill', '#9ca3af');
+            text.textContent = `📊 ${type}`;
+            svg.appendChild(text);
+        }
+
+        // Initialize page functionality
+        function initializePage() {
+            console.log('Initializing guide page...');
+            
+            // Setup theme toggle
+            setupThemeToggle();
+            
+            // Setup navigation
+            setupSmoothNavigation();
+            
+            // Create initial charts (including hero chart)
+            createInitialCharts();
+            
+            // Setup interactive controls
+            setupInteractiveControls();
+            
+            // Setup scroll animations
+            setupScrollAnimations();
+            
+            console.log('Guide page initialized successfully');
+        }
+
+        function setupThemeToggle() {
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                // Set initial theme
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+                themeToggle.textContent = currentTheme === 'dark' ? '🌙' : '☀️';
+                
+                themeToggle.addEventListener('click', () => {
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    document.documentElement.setAttribute('data-theme', newTheme);
+                    themeToggle.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+                    
+                    // Recreate charts with new theme
+                    setTimeout(() => {
+                        createInitialCharts();
+                    }, 100);
+                });
+            }
+        }
+
+        function setupSmoothNavigation() {
+            // Handle both nav links and guide nav cards
+            document.querySelectorAll('.nav-link, .guide-nav-card').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const href = link.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        const targetId = href.substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                            
+                            // Update active state for nav links
+                            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                            if (link.classList.contains('nav-link')) {
+                                link.classList.add('active');
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Update active nav on scroll
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('section[id]');
+                const scrollPos = window.scrollY + 100;
+
+                sections.forEach(section => {
+                    const top = section.offsetTop;
+                    const bottom = top + section.offsetHeight;
+
+                    if (scrollPos >= top && scrollPos <= bottom) {
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${section.id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            });
+        }
+
+        function createInitialCharts() {
+            // Hero chart
+            createSimpleChart(document.getElementById('heroChart'), 'line');
+            
+            // Static examples
+            createSimpleChart(document.getElementById('simple-good'), 'bar');
+            createBadExample(); // Special bad example
+            createSimpleChart(document.getElementById('interactive-chart'), 'bar');
+            createSimpleChart(document.getElementById('responsive-demo'), 'bar');
+            
+            // Initialize color demo with default palette
+            updateColorDemo('professional');
+        }
+
+        function createBadExample() {
+            const container = document.getElementById('simple-bad');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            const canvas = document.createElement('div');
+            canvas.style.cssText = `
+                width: 100%;
+                height: 200px;
+                background: var(--chart-bg, #1e293b);
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid var(--border-color, #475569);
+                position: relative;
+                overflow: hidden;
+            `;
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '100%');
+            svg.setAttribute('viewBox', '0 0 300 200');
+            
+            canvas.appendChild(svg);
+            container.appendChild(canvas);
+
+            // Create bad design with too many colors and effects
+            const badColors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'];
+            const data = [40, 60, 80, 30, 70];
+            const maxValue = Math.max(...data);
+
+            data.forEach((value, i) => {
+                const barHeight = (value / maxValue) * 100;
+                const x = 20 + i * 45;
+                const y = 140 - barHeight;
+                
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', x);
+                rect.setAttribute('y', y);
+                rect.setAttribute('width', 40);
+                rect.setAttribute('height', barHeight);
+                rect.setAttribute('fill', badColors[i]);
+                rect.setAttribute('stroke', '#000');
+                rect.setAttribute('stroke-width', '2');
+                rect.style.filter = 'drop-shadow(3px 3px 6px rgba(0,0,0,0.5))';
+                svg.appendChild(rect);
+
+                // Add unnecessary animations and effects
+                rect.style.opacity = '0.8';
+            });
+
+            // Add overwhelming title
+            const title = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            title.setAttribute('x', 150);
+            title.setAttribute('y', 25);
+            title.setAttribute('text-anchor', 'middle');
+            title.setAttribute('font-size', '10');
+            title.setAttribute('fill', '#ff4444');
+            title.setAttribute('font-weight', 'bold');
+            title.textContent = 'رسم معقد مع ألوان صارخة ومؤثرات زائدة!';
+            svg.appendChild(title);
+        }
+
+        function setupInteractiveControls() {
+            // Chart type demo controls
+            document.querySelectorAll('[data-chart]').forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('[data-chart]').forEach(b => b.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const chartType = button.dataset.chart;
+                    const container = document.getElementById('interactive-chart');
+                    const explanation = document.getElementById('chart-explanation');
+                    
+                    updateInteractiveChart(chartType, container, explanation);
+                });
+            });
+
+            // Responsive demo controls
+            document.querySelectorAll('[data-size]').forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('[data-size]').forEach(b => b.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const size = button.dataset.size;
+                    updateResponsiveDemo(size);
+                });
+            });
+
+            // Color palette demo controls
+            document.querySelectorAll('[data-palette]').forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('[data-palette]').forEach(b => b.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const palette = button.dataset.palette;
+                    updateColorDemo(palette);
+                });
+            });
+        }
+
+        function updateInteractiveChart(type, container, explanation) {
+            const explanations = {
+                bar: '<strong>رسم الأعمدة:</strong> مثالي لمقارنة القيم المختلفة. يظهر الفروق بوضوح ويسهل القراءة.',
+                line: '<strong>الرسم الخطي:</strong> ممتاز لإظهار الاتجاهات عبر الزمن. يوضح الأنماط والتغيرات.',
+                pie: '<strong>الرسم الدائري:</strong> مناسب لإظهار الأجزاء من الكل. فعال مع 3-5 فئات فقط.',
+                area: '<strong>الرسم المساحي:</strong> يشبه الخطي لكن يؤكد على الحجم الكلي للبيانات.'
+            };
+
+            if (explanation) {
+                explanation.innerHTML = explanations[type] || '';
+            }
+
+            createSimpleChart(container, type);
+        }
+
+        function updateResponsiveDemo(size) {
+            const container = document.getElementById('responsive-demo');
+            const sizes = {
+                desktop: { width: '100%', height: '250px' },
+                tablet: { width: '70%', height: '220px' },
+                mobile: { width: '100%', height: '180px' }
+            };
+
+            if (container && sizes[size]) {
+                container.style.width = sizes[size].width;
+                container.style.height = sizes[size].height;
+                container.style.margin = '0 auto';
+                
+                createSimpleChart(container, 'bar');
+            }
+        }
+
+        function updateColorDemo(palette) {
+            const container = document.getElementById('color-demo');
+            if (!container) return;
+            
+            // Define color palettes
+            const palettes = {
+                professional: ['#2563eb', '#7c3aed', '#dc2626', '#059669', '#d97706'],
+                warm: ['#dc2626', '#ea580c', '#d97706', '#ca8a04', '#65a30d'],
+                cool: ['#0284c7', '#2563eb', '#7c3aed', '#0891b2', '#059669'],
+                colorblind: ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd']
+            };
+            
+            const colors = palettes[palette] || palettes.professional;
+            
+            // Clear container
+            container.innerHTML = '';
+            
+            // Create SVG
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '100%');
+            svg.setAttribute('viewBox', '0 0 400 250');
+            
+            // Sample data
+            const data = [65, 45, 80, 55, 70];
+            const labels = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو'];
+            
+            // Draw bars
+            const barWidth = 60;
+            const maxHeight = 150;
+            const maxValue = Math.max(...data);
+            
+            data.forEach((value, index) => {
+                const barHeight = (value / maxValue) * maxHeight;
+                const x = 20 + index * 75;
+                const y = 180 - barHeight;
+                
+                // Create bar
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', x);
+                rect.setAttribute('y', y);
+                rect.setAttribute('width', barWidth);
+                rect.setAttribute('height', barHeight);
+                rect.setAttribute('fill', colors[index % colors.length]);
+                rect.setAttribute('rx', '4');
+                
+                // Add value text
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', x + barWidth/2);
+                text.setAttribute('y', y - 8);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('fill', 'var(--text-color)');
+                text.setAttribute('font-size', '12');
+                text.textContent = value;
+                
+                // Add label
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', x + barWidth/2);
+                label.setAttribute('y', 200);
+                label.setAttribute('text-anchor', 'middle');
+                label.setAttribute('fill', 'var(--text-color)');
+                label.setAttribute('font-size', '10');
+                label.textContent = labels[index];
+                
+                svg.appendChild(rect);
+                svg.appendChild(text);
+                svg.appendChild(label);
+            });
+            
+            container.appendChild(svg);
+        }
+
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.fade-in-on-scroll').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', initializePage);
+        
+        // Fallback initialization
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializePage);
+        } else {
+            initializePage();
+        }
+    </script>
+    </script>
+</body>
+</html>

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التجارة الإلكترونية - ChartLead</title>
+    
+    <style>
+        :root {
+            --primary-color: #059669;
+            --secondary-color: #10b981;
+            --accent-color: #34d399;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --bg-tertiary: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+            
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            
+            --border-radius-sm: 0.375rem;
+            --border-radius-md: 0.5rem;
+            --border-radius-lg: 0.75rem;
+            --border-radius-xl: 1rem;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--spacing-md) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+        }
+
+        .dashboard-header {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .dashboard-title {
+            font-size: 2.25rem;
+            font-weight: bold;
+            margin-bottom: var(--spacing-sm);
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .metric-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .metric-title {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .metric-icon {
+            font-size: 1.5rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .metric-change {
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .change-positive {
+            color: var(--success-color);
+        }
+
+        .change-negative {
+            color: var(--error-color);
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .chart-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .chart-container {
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .funnel-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .product-table {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th,
+        .table td {
+            text-align: right;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table td {
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .main {
+                padding: var(--spacing-md);
+            }
+            
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .funnel-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🛒</div>
+                <div class="logo-text">متجر الإلكتروني - لوحة التحكم</div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="exportReport()">📊 تصدير التقرير</button>
+                <button class="btn btn-primary" onclick="refreshData()">🔄 تحديث البيانات</button>
+                <a href="../templates.html" class="btn btn-secondary">← العودة للقوالب</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">🛒 لوحة معلومات التجارة الإلكترونية</h1>
+            <p class="dashboard-subtitle">مراقبة المبيعات وتحليل سلوك العملاء - تحديث: أكتوبر 2024</p>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">إجمالي المبيعات</span>
+                    <span class="metric-icon">💰</span>
+                </div>
+                <div class="metric-value">850,000 ريال</div>
+                <div class="metric-change change-positive">
+                    ↗️ +12.5% من الشهر الماضي
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">عدد الطلبات</span>
+                    <span class="metric-icon">📦</span>
+                </div>
+                <div class="metric-value">2,847</div>
+                <div class="metric-change change-positive">
+                    ↗️ +8.3% من الشهر الماضي
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">معدل التحويل</span>
+                    <span class="metric-icon">🎯</span>
+                </div>
+                <div class="metric-value">3.8%</div>
+                <div class="metric-change change-positive">
+                    ↗️ +0.5% من الشهر الماضي
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">متوسط قيمة الطلب</span>
+                    <span class="metric-icon">💳</span>
+                </div>
+                <div class="metric-value">298 ريال</div>
+                <div class="metric-change change-positive">
+                    ↗️ +4.2% من الشهر الماضي
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">زوار الموقع</span>
+                    <span class="metric-icon">👥</span>
+                </div>
+                <div class="metric-value">75,240</div>
+                <div class="metric-change change-positive">
+                    ↗️ +15.7% من الشهر الماضي
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">عملاء جدد</span>
+                    <span class="metric-icon">🆕</span>
+                </div>
+                <div class="metric-value">1,284</div>
+                <div class="metric-change change-positive">
+                    ↗️ +22.1% من الشهر الماضي
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Charts -->
+        <div class="analytics-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">📈 اتجاه المبيعات اليومية</h3>
+                </div>
+                <div class="chart-container" id="sales-trend"></div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">🛍️ الفئات الأكثر مبيعاً</h3>
+                </div>
+                <div class="chart-container" id="category-sales"></div>
+            </div>
+        </div>
+
+        <!-- Funnel and Top Products -->
+        <div class="funnel-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">🎯 مسار العملاء</h3>
+                </div>
+                <div class="chart-container" id="customer-funnel"></div>
+            </div>
+
+            <div class="product-table">
+                <div class="chart-header">
+                    <h3 class="chart-title">🏆 أفضل المنتجات مبيعاً</h3>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>المبيعات</th>
+                            <th>النمو</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>iPhone 15 Pro</td>
+                            <td>185,000 ريال</td>
+                            <td style="color: var(--success-color);">+25%</td>
+                        </tr>
+                        <tr>
+                            <td>MacBook Air M3</td>
+                            <td>142,000 ريال</td>
+                            <td style="color: var(--success-color);">+18%</td>
+                        </tr>
+                        <tr>
+                            <td>AirPods Pro</td>
+                            <td>89,500 ريال</td>
+                            <td style="color: var(--success-color);">+32%</td>
+                        </tr>
+                        <tr>
+                            <td>iPad Pro</td>
+                            <td>76,200 ريال</td>
+                            <td style="color: var(--success-color);">+12%</td>
+                        </tr>
+                        <tr>
+                            <td>Apple Watch</td>
+                            <td>58,300 ريال</td>
+                            <td style="color: var(--success-color);">+8%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // E-commerce data
+        const ecommerceData = {
+            salesTrend: [
+                { day: 'الإثنين', sales: 28500 },
+                { day: 'الثلاثاء', sales: 32100 },
+                { day: 'الأربعاء', sales: 29800 },
+                { day: 'الخميس', sales: 35200 },
+                { day: 'الجمعة', sales: 45600 },
+                { day: 'السبت', sales: 52800 },
+                { day: 'الأحد', sales: 38200 }
+            ],
+            categorySales: [
+                { category: 'الإلكترونيات', sales: 45 },
+                { category: 'الملابس', sales: 28 },
+                { category: 'المنزل والحديقة', sales: 15 },
+                { category: 'الصحة والجمال', sales: 8 },
+                { category: 'أخرى', sales: 4 }
+            ],
+            customerFunnel: [
+                { stage: 'زوار الموقع', count: 75240 },
+                { stage: 'مشاهدة المنتجات', count: 45150 },
+                { stage: 'إضافة للسلة', count: 12300 },
+                { stage: 'بدء الدفع', count: 5680 },
+                { stage: 'إتمام الطلب', count: 2847 }
+            ]
+        };
+
+        function createSalesTrendChart() {
+            const container = document.getElementById('sales-trend');
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '300');
+            svg.setAttribute('viewBox', '0 0 600 300');
+
+            const data = ecommerceData.salesTrend;
+            const maxSales = Math.max(...data.map(d => d.sales));
+            const chartHeight = 200;
+            const chartWidth = 500;
+            const marginLeft = 80;
+            const marginBottom = 50;
+
+            // Create gradient
+            const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+            const gradient = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+            gradient.setAttribute('id', 'salesGradient');
+            gradient.setAttribute('x1', '0%');
+            gradient.setAttribute('y1', '0%');
+            gradient.setAttribute('x2', '0%');
+            gradient.setAttribute('y2', '100%');
+
+            const stop1 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+            stop1.setAttribute('offset', '0%');
+            stop1.setAttribute('stop-color', '#10b981');
+            stop1.setAttribute('stop-opacity', '0.8');
+
+            const stop2 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+            stop2.setAttribute('offset', '100%');
+            stop2.setAttribute('stop-color', '#10b981');
+            stop2.setAttribute('stop-opacity', '0.1');
+
+            gradient.appendChild(stop1);
+            gradient.appendChild(stop2);
+            defs.appendChild(gradient);
+            svg.appendChild(defs);
+
+            // Draw bars
+            data.forEach((point, index) => {
+                const barWidth = 60;
+                const barHeight = (point.sales / maxSales) * chartHeight;
+                const x = marginLeft + (index * 70);
+                const y = 20 + (chartHeight - barHeight);
+                
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', x);
+                rect.setAttribute('y', y);
+                rect.setAttribute('width', barWidth);
+                rect.setAttribute('height', barHeight);
+                rect.setAttribute('fill', 'url(#salesGradient)');
+                rect.setAttribute('rx', '4');
+                svg.appendChild(rect);
+                
+                // Add value labels
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', x + barWidth/2);
+                label.setAttribute('y', y - 5);
+                label.setAttribute('text-anchor', 'middle');
+                label.setAttribute('fill', 'var(--text-primary)');
+                label.setAttribute('font-size', '10');
+                label.textContent = (point.sales / 1000).toFixed(0) + 'ك';
+                svg.appendChild(label);
+                
+                // Add day labels
+                const dayLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                dayLabel.setAttribute('x', x + barWidth/2);
+                dayLabel.setAttribute('y', chartHeight + 40);
+                dayLabel.setAttribute('text-anchor', 'middle');
+                dayLabel.setAttribute('fill', 'var(--text-secondary)');
+                dayLabel.setAttribute('font-size', '10');
+                dayLabel.textContent = point.day;
+                svg.appendChild(dayLabel);
+            });
+
+            container.appendChild(svg);
+        }
+
+        function createCategorySalesChart() {
+            const container = document.getElementById('category-sales');
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '300');
+            svg.setAttribute('viewBox', '0 0 300 300');
+
+            const data = ecommerceData.categorySales;
+            const colors = ['#059669', '#10b981', '#34d399', '#6ee7b7', '#a7f3d0'];
+            const total = data.reduce((sum, item) => sum + item.sales, 0);
+            
+            let currentAngle = 0;
+            const centerX = 150;
+            const centerY = 150;
+            const radius = 80;
+
+            data.forEach((item, index) => {
+                const sliceAngle = (item.sales / total) * 2 * Math.PI;
+                const endAngle = currentAngle + sliceAngle;
+                
+                const x1 = centerX + radius * Math.cos(currentAngle);
+                const y1 = centerY + radius * Math.sin(currentAngle);
+                const x2 = centerX + radius * Math.cos(endAngle);
+                const y2 = centerY + radius * Math.sin(endAngle);
+                
+                const largeArcFlag = sliceAngle > Math.PI ? 1 : 0;
+                
+                const pathData = [
+                    `M ${centerX} ${centerY}`,
+                    `L ${x1} ${y1}`,
+                    `A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2}`,
+                    'Z'
+                ].join(' ');
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('fill', colors[index]);
+                path.setAttribute('stroke', 'var(--bg-secondary)');
+                path.setAttribute('stroke-width', '2');
+                svg.appendChild(path);
+                
+                // Add percentage labels
+                const labelAngle = currentAngle + sliceAngle / 2;
+                const labelX = centerX + (radius * 0.7) * Math.cos(labelAngle);
+                const labelY = centerY + (radius * 0.7) * Math.sin(labelAngle);
+                
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', labelX);
+                label.setAttribute('y', labelY);
+                label.setAttribute('text-anchor', 'middle');
+                label.setAttribute('fill', 'white');
+                label.setAttribute('font-size', '12');
+                label.setAttribute('font-weight', 'bold');
+                label.textContent = item.sales + '%';
+                svg.appendChild(label);
+                
+                currentAngle = endAngle;
+            });
+
+            container.appendChild(svg);
+        }
+
+        function createCustomerFunnelChart() {
+            const container = document.getElementById('customer-funnel');
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '300');
+            svg.setAttribute('viewBox', '0 0 400 300');
+
+            const data = ecommerceData.customerFunnel;
+            const maxCount = Math.max(...data.map(d => d.count));
+            const colors = ['#059669', '#10b981', '#34d399', '#6ee7b7', '#a7f3d0'];
+
+            data.forEach((stage, index) => {
+                const width = (stage.count / maxCount) * 350;
+                const height = 40;
+                const x = (400 - width) / 2;
+                const y = 30 + index * 50;
+
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', x);
+                rect.setAttribute('y', y);
+                rect.setAttribute('width', width);
+                rect.setAttribute('height', height);
+                rect.setAttribute('fill', colors[index]);
+                rect.setAttribute('rx', '8');
+                svg.appendChild(rect);
+
+                // Add stage label
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', 200);
+                label.setAttribute('y', y + 25);
+                label.setAttribute('text-anchor', 'middle');
+                label.setAttribute('fill', 'white');
+                label.setAttribute('font-size', '12');
+                label.setAttribute('font-weight', 'bold');
+                label.textContent = `${stage.stage}: ${stage.count.toLocaleString()}`;
+                svg.appendChild(label);
+            });
+
+            container.appendChild(svg);
+        }
+
+        function refreshData() {
+            alert('تم تحديث بيانات المتجر بنجاح! 🛒');
+            createSalesTrendChart();
+            createCategorySalesChart();
+            createCustomerFunnelChart();
+        }
+
+        function exportReport() {
+            alert('سيتم تصدير تقرير المبيعات كملف PDF 📄');
+        }
+
+        // Initialize dashboard
+        function initDashboard() {
+            createSalesTrendChart();
+            createCategorySalesChart();
+            createCustomerFunnelChart();
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+</body>
+</html>

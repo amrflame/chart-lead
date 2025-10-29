@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الاختيار التفاعلي - ChartLead</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .wizard-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+        }
+
+        .wizard-step {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .wizard-step.active {
+            display: block;
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .step-counter {
+            background: var(--gradient-primary);
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-md);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-tertiary);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+            backdrop-filter: blur(10px);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .option-card {
+            background: var(--bg-secondary);
+            border: 2px solid var(--bg-tertiary);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-align: center;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .option-card.selected {
+            border-color: var(--primary-color);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .option-icon {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .option-title {
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .option-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .wizard-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--bg-tertiary);
+        }
+
+        .progress-container {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .progress-step {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all var(--transition-normal);
+        }
+
+        .progress-step.completed {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .progress-step.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .progress-connector {
+            width: 2rem;
+            height: 2px;
+            background: var(--bg-tertiary);
+            transition: all var(--transition-normal);
+        }
+
+        .progress-connector.completed {
+            background: var(--secondary-color);
+        }
+
+        .result-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-tertiary);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .result-chart-preview {
+            width: 100%;
+            height: 300px;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-lg) 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .recommended-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .chart-recommendation {
+            background: var(--bg-secondary);
+            border: 1px solid var(--bg-tertiary);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+
+        .chart-recommendation:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .restart-btn {
+            margin-top: var(--spacing-xl);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>� ChartLead</h1>
+                    <span class="tagline">دليل الاختيار التفاعلي</span>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="../index.html">الرئيسية</a></li>
+                        <li><a href="wizard.html" class="active">دليل الاختيار</a></li>
+                        <li><a href="compare.html">مقارنة الرسوم</a></li>
+                        <li><a href="guide.html">دليل التصميم</a></li>
+                        <li><a href="templates.html">قوالب الصناعات</a></li>
+                        <li><a href="colors.html">دليل الألوان</a></li>
+                    </ul>
+                </nav>
+                <div class="theme-toggle">
+                    <button id="themeToggle">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="wizard-container" style="margin-top: 100px;">
+        <!-- Progress Indicator -->
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="progress-step active" data-step="1">1</div>
+                <div class="progress-connector"></div>
+                <div class="progress-step" data-step="2">2</div>
+                <div class="progress-connector"></div>
+                <div class="progress-step" data-step="3">3</div>
+                <div class="progress-connector"></div>
+                <div class="progress-step" data-step="4">4</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 25%"></div>
+            </div>
+        </div>
+
+        <!-- Step 1: Data Type -->
+        <div class="wizard-step active" id="step1">
+            <div class="step-header">
+                <div class="step-counter">1</div>
+                <h2>ما نوع البيانات التي تريد عرضها؟</h2>
+                <p>اختر نوع البيانات الأساسي الذي تعمل معه</p>
+            </div>
+
+            <div class="question-card">
+                <div class="options-grid">
+                    <div class="option-card" data-value="nominal">
+                        <div class="option-icon">🏷️</div>
+                        <div class="option-title">بيانات اسمية/ترتيبية</div>
+                        <div class="option-description">أسماء، فئات، تصنيفات، درجات</div>
+                    </div>
+                    <div class="option-card" data-value="quantitative">
+                        <div class="option-icon">🔢</div>
+                        <div class="option-title">بيانات كمية رقمية</div>
+                        <div class="option-description">أرقام، مبالغ، كميات، نسب</div>
+                    </div>
+                    <div class="option-card" data-value="timeseries">
+                        <div class="option-icon">📅</div>
+                        <div class="option-title">سلاسل زمنية</div>
+                        <div class="option-description">بيانات مرتبة حسب التاريخ/الوقت</div>
+                    </div>
+                    <div class="option-card" data-value="multivariate">
+                        <div class="option-icon">🔗</div>
+                        <div class="option-title">متعددة المتغيرات</div>
+                        <div class="option-description">عدة متغيرات مترابطة</div>
+                    </div>
+                    <div class="option-card" data-value="hierarchical">
+                        <div class="option-icon">🌳</div>
+                        <div class="option-title">بيانات هرمية</div>
+                        <div class="option-description">هياكل منظمة، تصنيفات متدرجة</div>
+                    </div>
+                    <div class="option-card" data-value="geographical">
+                        <div class="option-icon">🗺️</div>
+                        <div class="option-title">بيانات جغرافية</div>
+                        <div class="option-description">مواقع، مناطق، خرائط</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Purpose -->
+        <div class="wizard-step" id="step2">
+            <div class="step-header">
+                <div class="step-counter">2</div>
+                <h2>ما الهدف من عرض البيانات؟</h2>
+                <p>حدد الغرض الأساسي من الرسم البياني</p>
+            </div>
+
+            <div class="question-card">
+                <div class="options-grid">
+                    <div class="option-card" data-value="compare">
+                        <div class="option-icon">⚖️</div>
+                        <div class="option-title">المقارنة</div>
+                        <div class="option-description">مقارنة قيم أو فئات مختلفة</div>
+                    </div>
+                    <div class="option-card" data-value="distribution">
+                        <div class="option-icon">📊</div>
+                        <div class="option-title">إظهار التوزيع</div>
+                        <div class="option-description">كيف تتوزع البيانات أو النسب</div>
+                    </div>
+                    <div class="option-card" data-value="trend">
+                        <div class="option-icon">📈</div>
+                        <div class="option-title">إظهار الاتجاه</div>
+                        <div class="option-description">تتبع التغيرات عبر الزمن</div>
+                    </div>
+                    <div class="option-card" data-value="relationship">
+                        <div class="option-icon">🔗</div>
+                        <div class="option-title">إظهار العلاقات</div>
+                        <div class="option-description">الارتباط بين متغيرين أو أكثر</div>
+                    </div>
+                    <div class="option-card" data-value="composition">
+                        <div class="option-icon">🥧</div>
+                        <div class="option-title">إظهار التركيب</div>
+                        <div class="option-description">أجزاء من الكل أو التركيب</div>
+                    </div>
+                    <div class="option-card" data-value="flow">
+                        <div class="option-icon">🌊</div>
+                        <div class="option-title">إظهار التدفق</div>
+                        <div class="option-description">انتقال أو تدفق القيم</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Audience -->
+        <div class="wizard-step" id="step3">
+            <div class="step-header">
+                <div class="step-counter">3</div>
+                <h2>من هو الجمهور المستهدف؟</h2>
+                <p>من سيشاهد هذا الرسم البياني؟</p>
+            </div>
+
+            <div class="question-card">
+                <div class="options-grid">
+                    <div class="option-card" data-value="executives">
+                        <div class="option-icon">👔</div>
+                        <div class="option-title">الإدارة العليا</div>
+                        <div class="option-description">مدراء تنفيذيون، مجلس إدارة</div>
+                    </div>
+                    <div class="option-card" data-value="analysts">
+                        <div class="option-icon">📊</div>
+                        <div class="option-title">محللو البيانات</div>
+                        <div class="option-description">خبراء تقنيون، محللون</div>
+                    </div>
+                    <div class="option-card" data-value="general">
+                        <div class="option-icon">👥</div>
+                        <div class="option-title">الجمهور العام</div>
+                        <div class="option-description">عامة الناس، عملاء</div>
+                    </div>
+                    <div class="option-card" data-value="team">
+                        <div class="option-icon">🤝</div>
+                        <div class="option-title">فريق العمل</div>
+                        <div class="option-description">زملاء، فرق داخلية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Context -->
+        <div class="wizard-step" id="step4">
+            <div class="step-header">
+                <div class="step-counter">4</div>
+                <h2>ما سياق الاستخدام؟</h2>
+                <p>أين وكيف سيتم عرض الرسم البياني؟</p>
+            </div>
+
+            <div class="question-card">
+                <div class="options-grid">
+                    <div class="option-card" data-value="presentation">
+                        <div class="option-icon">📽️</div>
+                        <div class="option-title">عرض تقديمي</div>
+                        <div class="option-description">PowerPoint، عرض مباشر</div>
+                    </div>
+                    <div class="option-card" data-value="report">
+                        <div class="option-icon">📄</div>
+                        <div class="option-title">تقرير مكتوب</div>
+                        <div class="option-description">PDF، مستند، تقرير دوري</div>
+                    </div>
+                    <div class="option-card" data-value="dashboard">
+                        <div class="option-icon">📱</div>
+                        <div class="option-title">لوحة معلومات</div>
+                        <div class="option-description">شاشة مراقبة، تطبيق ويب</div>
+                    </div>
+                    <div class="option-card" data-value="publication">
+                        <div class="option-icon">📰</div>
+                        <div class="option-title">نشر عام</div>
+                        <div class="option-description">مواقع إلكترونية، وسائل إعلام</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Step -->
+        <div class="wizard-step" id="results">
+            <div class="step-header">
+                <div class="step-counter">✅</div>
+                <h2>توصياتنا لك</h2>
+                <p>بناءً على إجاباتك، إليك أفضل الخيارات</p>
+            </div>
+
+            <div class="result-card">
+                <h3 id="primaryRecommendation">الرسم الموصى به</h3>
+                <div class="result-chart-preview" id="resultChart"></div>
+                <p id="recommendationReason">سبب التوصية</p>
+                
+                <div class="recommended-charts">
+                    <!-- Alternative recommendations will be populated here -->
+                </div>
+
+                <div class="wizard-navigation">
+                    <button class="btn btn-secondary restart-btn" onclick="restartWizard()">
+                        🔄 بدء جديد
+                    </button>
+                    <div>
+                        <button class="btn btn-primary" onclick="viewExamples()">
+                            👁️ عرض أمثلة
+                        </button>
+                        <button class="btn btn-secondary" onclick="compareCharts()">
+                            ⚖️ مقارنة الخيارات
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="wizard-navigation" id="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousStep()" disabled>
+                ← السابق
+            </button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextStep()" disabled>
+                التالي →
+            </button>
+        </div>
+    </main>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/charts.js"></script>
+    <script>
+        class ChartWizard {
+            constructor() {
+                this.currentStep = 1;
+                this.totalSteps = 4;
+                this.answers = {};
+                this.charts = new AdvancedCharts();
+                
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.updateNavigation();
+            }
+
+            setupEventListeners() {
+                // Option selection
+                document.addEventListener('click', (e) => {
+                    if (e.target.closest('.option-card')) {
+                        this.selectOption(e.target.closest('.option-card'));
+                    }
+                });
+
+                // Theme toggle
+                const themeToggle = document.getElementById('themeToggle');
+                if (themeToggle) {
+                    themeToggle.addEventListener('click', () => {
+                        this.toggleTheme();
+                    });
+                }
+            }
+
+            selectOption(card) {
+                // Remove selection from siblings
+                const siblings = card.parentElement.querySelectorAll('.option-card');
+                siblings.forEach(sibling => sibling.classList.remove('selected'));
+                
+                // Select current option
+                card.classList.add('selected');
+                
+                // Store answer
+                const step = this.currentStep;
+                this.answers[step] = card.dataset.value;
+                
+                // Enable next button
+                const nextBtn = document.getElementById('nextBtn');
+                nextBtn.disabled = false;
+            }
+
+            nextStep() {
+                if (this.currentStep < this.totalSteps) {
+                    this.currentStep++;
+                    this.showStep(this.currentStep);
+                } else {
+                    this.showResults();
+                }
+                
+                this.updateProgress();
+                this.updateNavigation();
+            }
+
+            previousStep() {
+                if (this.currentStep > 1) {
+                    this.currentStep--;
+                    this.showStep(this.currentStep);
+                    this.updateProgress();
+                    this.updateNavigation();
+                }
+            }
+
+            showStep(stepNumber) {
+                // Hide all steps
+                document.querySelectorAll('.wizard-step').forEach(step => {
+                    step.classList.remove('active');
+                });
+                
+                // Show current step
+                const currentStepEl = document.getElementById(`step${stepNumber}`);
+                if (currentStepEl) {
+                    currentStepEl.classList.add('active');
+                }
+            }
+
+            showResults() {
+                // Hide navigation
+                document.getElementById('navigation').style.display = 'none';
+                
+                // Show results
+                document.querySelectorAll('.wizard-step').forEach(step => {
+                    step.classList.remove('active');
+                });
+                document.getElementById('results').classList.add('active');
+                
+                // Generate recommendations
+                this.generateRecommendations();
+            }
+
+            generateRecommendations() {
+                const recommendation = this.getRecommendation();
+                
+                document.getElementById('primaryRecommendation').textContent = recommendation.primary.name;
+                document.getElementById('recommendationReason').textContent = recommendation.reason;
+                
+                // Draw recommended chart
+                const chartContainer = document.getElementById('resultChart');
+                if (this.charts[`draw${this.capitalize(recommendation.primary.type)}`]) {
+                    this.charts[`draw${this.capitalize(recommendation.primary.type)}`](
+                        recommendation.primary.sampleData, 
+                        chartContainer
+                    );
+                }
+                
+                // Show alternatives
+                this.showAlternatives(recommendation.alternatives);
+            }
+
+            getRecommendation() {
+                const { 1: dataType, 2: purpose, 3: audience, 4: context } = this.answers;
+                
+                // Recommendation logic based on answers
+                let primary = { type: 'bar', name: 'الرسم العمودي' };
+                let reason = 'مناسب لعرض المقارنات البسيطة';
+                let alternatives = ['pie', 'line'];
+
+                // Data type based recommendations
+                if (dataType === 'nominal') {
+                    if (purpose === 'compare') {
+                        primary = { type: 'bar', name: 'الرسم العمودي' };
+                        reason = 'الأفضل لمقارنة الفئات المختلفة';
+                        alternatives = ['pie', 'donut'];
+                    } else if (purpose === 'composition') {
+                        primary = { type: 'pie', name: 'الرسم الدائري' };
+                        reason = 'مثالي لإظهار أجزاء من الكل';
+                        alternatives = ['donut', 'treemap'];
+                    }
+                } else if (dataType === 'quantitative') {
+                    if (purpose === 'distribution') {
+                        primary = { type: 'histogram', name: 'المدرج التكراري' };
+                        reason = 'يُظهر توزيع البيانات الرقمية بوضوح';
+                        alternatives = ['boxplot', 'scatter'];
+                    } else if (purpose === 'relationship') {
+                        primary = { type: 'scatter', name: 'الرسم التشتتي' };
+                        reason = 'يُظهر العلاقة بين متغيرين رقميين';
+                        alternatives = ['bubble', 'heatmap'];
+                    }
+                } else if (dataType === 'timeseries') {
+                    primary = { type: 'line', name: 'الرسم الخطي' };
+                    reason = 'الأفضل لإظهار التغيرات عبر الزمن';
+                    alternatives = ['area', 'candlestick'];
+                } else if (dataType === 'hierarchical') {
+                    primary = { type: 'treemap', name: 'الخريطة الشجرية' };
+                    reason = 'مثالي للبيانات الهرمية والتصنيفات';
+                    alternatives = ['sunburst', 'hierarchy'];
+                }
+
+                // Adjust based on audience
+                if (audience === 'executives') {
+                    if (primary.type === 'histogram') {
+                        primary = { type: 'bar', name: 'الرسم العمودي' };
+                        reason = 'أبسط وأوضح للإدارة العليا';
+                    }
+                }
+
+                // Add sample data
+                primary.sampleData = this.generateSampleData(primary.type);
+
+                return { primary, reason, alternatives };
+            }
+
+            showAlternatives(alternatives) {
+                const container = document.querySelector('.recommended-charts');
+                container.innerHTML = '';
+                
+                alternatives.forEach(chartType => {
+                    const chartInfo = DataVizData.chartTypes[chartType];
+                    if (chartInfo) {
+                        const altCard = document.createElement('div');
+                        altCard.className = 'chart-recommendation';
+                        altCard.innerHTML = `
+                            <div class="option-icon">${chartInfo.icon || '📊'}</div>
+                            <h4>${chartInfo.name}</h4>
+                            <p>${chartInfo.description}</p>
+                            <button class="btn btn-small btn-secondary" onclick="viewChart('${chartType}')">
+                                عرض مثال
+                            </button>
+                        `;
+                        container.appendChild(altCard);
+                    }
+                });
+            }
+
+            generateSampleData(chartType) {
+                // Return appropriate sample data for each chart type
+                const sampleData = {
+                    bar: [['Category', 'Value'], ['A', 30], ['B', 45], ['C', 35]],
+                    pie: [['Category', 'Value'], ['A', 30], ['B', 25], ['C', 45]],
+                    line: [['Month', 'Sales'], ['Jan', 100], ['Feb', 120], ['Mar', 140]],
+                    histogram: { ranges: ['0-10', '10-20', '20-30'], values: [15, 25, 10] },
+                    scatter: [['X', 'Y'], [10, 20], [20, 35], [30, 25], [40, 45]],
+                    treemap: [['Item', 'Value'], ['A', 100], ['B', 80], ['C', 60]],
+                    waterfall: [['Item', 'Value'], ['Start', 100], ['+Change', 20], ['End', 120]]
+                };
+                
+                return sampleData[chartType] || sampleData.bar;
+            }
+
+            updateProgress() {
+                const progressFill = document.querySelector('.progress-fill');
+                const percentage = (this.currentStep / this.totalSteps) * 100;
+                progressFill.style.width = `${percentage}%`;
+                
+                // Update progress steps
+                document.querySelectorAll('.progress-step').forEach((step, index) => {
+                    const stepNumber = index + 1;
+                    step.classList.remove('active', 'completed');
+                    
+                    if (stepNumber < this.currentStep) {
+                        step.classList.add('completed');
+                    } else if (stepNumber === this.currentStep) {
+                        step.classList.add('active');
+                    }
+                });
+                
+                // Update connectors
+                document.querySelectorAll('.progress-connector').forEach((connector, index) => {
+                    if (index < this.currentStep - 1) {
+                        connector.classList.add('completed');
+                    } else {
+                        connector.classList.remove('completed');
+                    }
+                });
+            }
+
+            updateNavigation() {
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                
+                prevBtn.disabled = this.currentStep === 1;
+                
+                if (this.currentStep === this.totalSteps) {
+                    nextBtn.textContent = 'عرض النتائج 🎯';
+                } else {
+                    nextBtn.textContent = 'التالي →';
+                }
+                
+                // Check if current step has selection
+                const currentStepEl = document.getElementById(`step${this.currentStep}`);
+                const hasSelection = currentStepEl && currentStepEl.querySelector('.option-card.selected');
+                nextBtn.disabled = !hasSelection;
+            }
+
+            toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                
+                const themeToggle = document.getElementById('themeToggle');
+                themeToggle.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+            }
+
+            capitalize(str) {
+                return str.charAt(0).toUpperCase() + str.slice(1);
+            }
+        }
+
+        // Global functions for button clicks
+        function nextStep() {
+            wizard.nextStep();
+        }
+
+        function previousStep() {
+            wizard.previousStep();
+        }
+
+        function restartWizard() {
+            location.reload();
+        }
+
+        function viewExamples() {
+            window.location.href = '../index.html#data-types';
+        }
+
+        function compareCharts() {
+            window.location.href = 'compare.html';
+        }
+
+        function viewChart(chartType) {
+            console.log(`Viewing chart: ${chartType}`);
+            // Implementation for viewing specific chart
+        }
+
+        // Initialize wizard
+        let wizard;
+        document.addEventListener('DOMContentLoaded', () => {
+            wizard = new ChartWizard();
+        });
+    </script>
+</body>
+</html>

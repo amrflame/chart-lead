@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChartLead - منصة الرسوم البيانية التفاعلية</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>� ChartLead</h1>
+                    <span class="tagline">قائد الرسوم البيانية التفاعلية</span>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html" class="active">الرئيسية</a></li>
+                        <li><a href="pages/wizard.html">دليل الاختيار</a></li>
+                        <li><a href="pages/compare.html">مقارنة الرسوم</a></li>
+                        <li><a href="pages/guide.html">دليل التصميم</a></li>
+                        <li><a href="pages/templates.html">قوالب الصناعات</a></li>
+                        <li><a href="pages/colors.html">دليل الألوان</a></li>
+                    </ul>
+                </nav>
+                <div class="theme-toggle">
+                    <button id="themeToggle">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2 class="hero-title">
+                        اختر الرسم البياني المثالي 
+                        <span class="gradient-text">لبياناتك</span>
+                    </h2>
+                    <p class="hero-description">
+                        منصة تفاعلية شاملة تساعد المحللين وصناع القرار في اختيار وتصميم 
+                        الرسوم البيانية الأكثر فعالية لعرض البيانات واستخراج الرؤى التجارية
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="pages/wizard.html" class="btn btn-primary">
+                            🧭 ابدأ دليل الاختيار
+                        </a>
+                        <a href="#data-types" class="btn btn-secondary">
+                            📊 استكشف الرسوم
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="chart-preview" id="heroChart"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Types Section -->
+    <section id="data-types" class="data-types-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">أنواع البيانات والرسوم المناسبة</h2>
+                <p class="section-description">
+                    اكتشف الرسم البياني المثالي لكل نوع من أنواع البيانات
+                </p>
+            </div>
+            
+            <div class="data-types-grid">
+                <!-- Data Type Cards will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Section -->
+    <section class="quick-access-section">
+        <div class="container">
+            <h2 class="section-title">الوصول السريع</h2>
+            <div class="quick-access-grid">
+                <div class="quick-card">
+                    <div class="card-icon">🧭</div>
+                    <h3>دليل الاختيار التفاعلي</h3>
+                    <p>أجب على أسئلة بسيطة للحصول على اقتراح الرسم المثالي</p>
+                    <a href="pages/wizard.html" class="card-link">ابدأ الآن →</a>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">⚖️</div>
+                    <h3>مقارنة الرسوم</h3>
+                    <p>قارن بين أنواع مختلفة من الرسوم بنفس البيانات</p>
+                    <a href="pages/compare.html" class="card-link">قارن →</a>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">❌</div>
+                    <h3>أخطاء شائعة</h3>
+                    <p>تعلم كيفية تجنب الأخطاء الشائعة في تصميم الرسوم</p>
+                    <a href="pages/guide.html#mistakes" class="card-link">تعلم →</a>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">🎨</div>
+                    <h3>دليل الألوان</h3>
+                    <p>اختر ألوان مناسبة لعلامتك التجارية وبياناتك</p>
+                    <a href="pages/colors.html" class="card-link">استكشف →</a>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">🏢</div>
+                    <h3>قوالب الصناعات</h3>
+                    <p>قوالب جاهزة مخصصة لصناعات مختلفة</p>
+                    <a href="pages/templates.html" class="card-link">تصفح →</a>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">📚</div>
+                    <h3>أفضل الممارسات</h3>
+                    <p>دليل شامل لأفضل ممارسات تصميم الرسوم البيانية</p>
+                    <a href="pages/guide.html" class="card-link">اقرأ →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">نوع رسم بياني</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">فئات بيانات</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">مثال تجاري</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">قوالب صناعية</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>� ChartLead</h3>
+                    <p>منصة تفاعلية لاختيار وتصميم الرسوم البيانية المثالية</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>الصفحات</h4>
+                        <ul>
+                            <li><a href="pages/wizard.html">دليل الاختيار</a></li>
+                            <li><a href="pages/compare.html">مقارنة الرسوم</a></li>
+                            <li><a href="pages/guide.html">دليل التصميم</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h4>الموارد</h4>
+                        <ul>
+                            <li><a href="pages/templates.html">قوالب الصناعات</a></li>
+                            <li><a href="pages/colors.html">دليل الألوان</a></li>
+                            <li><a href="data/">بيانات العينة</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ChartLead - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقارنة الرسوم البيانية - ChartLead</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Custom styles for compare page */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .comparison-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 1rem 0;
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .chart-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .chart-pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .pros, .cons {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .pros {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .cons {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .pros h4, .cons h4 {
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+        }
+
+        .pros h4 {
+            color: #10b981;
+        }
+
+        .cons h4 {
+            color: #ef4444;
+        }
+
+        .pros ul, .cons ul {
+            margin: 0;
+            padding-right: 1rem;
+        }
+
+        .data-selector {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .data-option {
+            padding: 1rem;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .data-option:hover {
+            border-color: var(--primary-color);
+        }
+
+        .data-option.active {
+            border-color: var(--primary-color);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .data-option h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .data-option p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .comparison-insights {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .insight-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .insight-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .insight-text {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .chart-selector {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .chart-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .chart-btn:hover {
+            border-color: var(--primary-color);
+        }
+
+        .chart-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-pros-cons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Advanced Tools Styles */
+        .advanced-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .data-simulator {
+            margin-top: 1.5rem;
+        }
+
+        .simulator-controls {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .value-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            background: var(--surface-color);
+            border-radius: 0.5rem;
+        }
+
+        .value-control label {
+            min-width: 80px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .sim-slider {
+            flex: 1;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .sim-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .sim-value {
+            min-width: 60px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Effectiveness Meter */
+        .effectiveness-meter {
+            margin-top: 1.5rem;
+        }
+
+        .meter-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .meter-label {
+            min-width: 120px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .meter-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--surface-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+
+        .meter-score {
+            min-width: 50px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Color Editor */
+        .color-presets {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            padding: 0.5rem 1rem;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .custom-colors {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .color-picker-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .color-picker-group label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .custom-color {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+
+        /* Detailed Analysis Tabs */
+        .detailed-analysis {
+            margin-top: 2rem;
+        }
+
+        .analysis-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Scenarios Grid */
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .scenario-card {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-recommendations {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .recommend, .avoid, .neutral {
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        .recommend {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .avoid {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .neutral {
+            background: rgba(156, 163, 175, 0.1);
+            color: #6b7280;
+            border: 1px solid rgba(156, 163, 175, 0.2);
+        }
+
+        /* Psychology Insights */
+        .psychology-insights {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .insight-row {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--surface-color);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .insight-visual {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .insight-content {
+            flex: 1;
+        }
+
+        .insight-content h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .insight-tips {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tip {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-color);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* Accessibility Guide */
+        .accessibility-guide {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .access-category {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .access-checklist {
+            margin-top: 1rem;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            transition: background 0.3s ease;
+        }
+
+        .check-item:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .check-icon {
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Performance Metrics */
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .metric-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .metric-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .metric-badge.excellent {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .metric-badge.good {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        .metric-badge.average {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.875rem;
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .metric-value {
+            font-weight: 600;
+        }
+
+        .metric-value.excellent {
+            color: #10b981;
+        }
+
+        .metric-value.good {
+            color: #3b82f6;
+        }
+
+        .metric-value.average {
+            color: #f59e0b;
+        }
+
+        .metric-value.poor {
+            color: #ef4444;
+        }
+
+        /* Learning Module */
+        .learning-module {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        /* Quiz Styles */
+        .quiz-section {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .quiz-container {
+            margin-top: 1.5rem;
+        }
+
+        .question {
+            display: none;
+        }
+
+        .question.active {
+            display: block;
+        }
+
+        .question h4 {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .quiz-option input[type="radio"] {
+            margin: 0;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .quiz-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-btn:hover:not(:disabled) {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .quiz-btn:disabled {
+            background: var(--border-color);
+            cursor: not-allowed;
+        }
+
+        .quiz-progress {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .quiz-results {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .score-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .score-total {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Case Studies */
+        .case-studies {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .case-study-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .case-tab {
+            padding: 0.75rem 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .case-tab:hover, .case-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .case-content {
+            display: none;
+        }
+
+        .case-content.active {
+            display: block;
+        }
+
+        .case-scenario {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .case-challenge, .case-solution, .case-results {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .case-challenge {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        .case-solution {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .case-results {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .solution-steps {
+            margin-top: 1rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .learning-module {
+                grid-template-columns: 1fr;
+            }
+
+            .advanced-tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .custom-colors {
+                grid-template-columns: 1fr;
+            }
+
+            .scenarios-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Chart Wizard Styles */
+        .chart-wizard {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .wizard-step {
+            display: none;
+        }
+
+        .wizard-step.active {
+            display: block;
+        }
+
+        .wizard-step h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .wizard-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .wizard-option {
+            cursor: pointer;
+            border: 2px solid var(--border-color);
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+            background: var(--surface-color);
+        }
+
+        .wizard-option:hover {
+            border-color: var(--primary-color);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .wizard-option input[type="radio"] {
+            display: none;
+        }
+
+        .wizard-option input[type="radio"]:checked + .option-content {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .option-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .option-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .option-text strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .option-text p {
+            margin: 0;
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        .wizard-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .wizard-btn {
+            padding: 0.75rem 2rem;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-primary);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .wizard-btn:hover:not(:disabled) {
+            border-color: var(--primary-color);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .wizard-btn.primary {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .wizard-btn.primary:hover {
+            background: #2563eb;
+        }
+
+        .wizard-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .wizard-progress {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .wizard-result {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .recommended-chart {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 2px solid var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        .chart-visual {
+            font-size: 4rem;
+            flex-shrink: 0;
+        }
+
+        .chart-info {
+            flex: 1;
+        }
+
+        .chart-info h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+        }
+
+        .chart-info p {
+            margin: 0;
+            color: var(--text-secondary);
+        }
+
+        .chart-score {
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .alternative-charts {
+            margin-bottom: 2rem;
+        }
+
+        .alternative-charts h5 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .alternatives-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .alternative-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+        }
+
+        .alternative-icon {
+            font-size: 1.5rem;
+        }
+
+        .alternative-info {
+            flex: 1;
+        }
+
+        .alternative-score {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .action-btn {
+            padding: 1rem 2rem;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-primary);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .action-btn.primary {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Performance Comparison */
+        .performance-comparison {
+            margin-top: 2rem;
+        }
+
+        .performance-category {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .performance-category h3 {
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .perf-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .perf-chart {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .perf-item h4 {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .perf-metrics {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .perf-metric {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .metric-bar {
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .metric-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), #10b981);
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+
+        .metric-value {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        /* Compatibility Grid */
+        .compatibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .compat-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .compat-item h4 {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .compat-charts {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .compat-chart {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .compat-chart.excellent {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .compat-chart.good {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .compat-chart.average {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .compat-chart.poor {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* Usability Comparison */
+        .usability-comparison {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .usability-chart {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1rem;
+        }
+
+        .usability-legend {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .wizard-options {
+                grid-template-columns: 1fr;
+            }
+
+            .recommended-chart {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .result-actions {
+                flex-direction: column;
+            }
+
+            .usability-comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .compatibility-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .performance-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Detailed Comparison Matrix */
+        .detailed-comparison-matrix {
+            margin-top: 2rem;
+        }
+
+        .comparison-selector {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .chart-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .chart-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chart-checkbox:hover {
+            border-color: var(--primary-color);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .chart-checkbox input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .chart-checkbox input[type="checkbox"]:checked + .checkbox-label {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .comparison-table-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .comparison-table th {
+            background: var(--surface-color);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .criteria-header {
+            text-align: right !important;
+            min-width: 180px;
+            background: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        .chart-header {
+            min-width: 120px;
+            color: var(--text-primary);
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .criteria-cell {
+            font-weight: 600;
+            text-align: right !important;
+            background: var(--surface-color);
+            color: var(--text-primary);
+        }
+
+        .rating-cell {
+            position: relative;
+        }
+
+        .rating-stars {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            color: #f59e0b;
+        }
+
+        .rating-text {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Use Case Comparison */
+        .use-case-comparison {
+            margin-top: 2rem;
+        }
+
+        .use-case-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .use-case-tab {
+            padding: 1rem 1.5rem;
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-align: center;
+            min-width: 160px;
+        }
+
+        .use-case-tab:hover {
+            border-color: var(--primary-color);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .use-case-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .use-case-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .use-case-panel {
+            display: none;
+        }
+
+        .use-case-panel.active {
+            display: block;
+        }
+
+        .use-case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .use-case-item {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .use-case-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .use-case-item.excellent {
+            border-color: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
+        }
+
+        .use-case-item.good {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+        }
+
+        .use-case-item.average {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.1);
+        }
+
+        .use-case-item.poor {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
+        }
+
+        .use-case-chart {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .use-case-item h4 {
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .use-case-rating {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .use-case-rating.excellent {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .use-case-rating.good {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        .use-case-rating.average {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+
+        .use-case-rating.poor {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .use-case-item p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .use-case-points {
+            text-align: right;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .use-case-points li {
+            padding: 0.25rem 0;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .use-case-tabs {
+                flex-direction: column;
+            }
+
+            .use-case-tab {
+                min-width: auto;
+            }
+
+            .use-case-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-selection-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            .comparison-table-container {
+                font-size: 0.75rem;
+            }
+
+            .comparison-table th, .comparison-table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>� ChartLead</h1>
+                    <span class="tagline">منصة الرسوم البيانية التفاعلية</span>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="../index.html">الرئيسية</a></li>
+                        <li><a href="wizard.html">دليل الاختيار</a></li>
+                        <li><a href="compare.html" class="active">مقارنة الرسوم</a></li>
+                        <li><a href="guide.html">دليل التصميم</a></li>
+                        <li><a href="templates.html">قوالب الصناعات</a></li>
+                        <li><a href="colors.html">دليل الألوان</a></li>
+                    </ul>
+                </nav>
+                <div class="theme-toggle">
+                    <button id="themeToggle">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2 class="hero-title">
+                        قارن بين أنواع 
+                        <span class="gradient-text">الرسوم البيانية</span>
+                    </h2>
+                    <p class="hero-description">
+                        اكتشف الفروقات بين أنواع الرسوم البيانية المختلفة وشاهد كيف تؤثر طريقة العرض 
+                        على فهم البيانات وإيصال الرسالة بفعالية أكبر
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#data-selector" class="btn btn-primary">
+                            ⚖️ ابدأ المقارنة
+                        </a>
+                        <a href="#comparison-guide" class="btn btn-secondary">
+                            📚 دليل المقارنة
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <canvas id="heroChart" style="max-height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Selector Section -->
+    <section id="data-selector" class="data-types-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">اختر نوع البيانات للمقارنة</h2>
+                <p class="section-description">
+                    حدد نوع البيانات التي تريد مقارنة طرق عرضها المختلفة
+                </p>
+            </div>
+
+            <div class="data-selector">
+                <div class="selector-grid">
+                    <div class="data-option active" data-type="sales">
+                        <h4>📈 بيانات المبيعات</h4>
+                        <p>مبيعات شهرية للربع الأول من السنة</p>
+                    </div>
+                    <div class="data-option" data-type="market">
+                        <h4>🥧 حصص السوق</h4>
+                        <p>توزيع حصص الشركات في السوق</p>
+                    </div>
+                    <div class="data-option" data-type="performance">
+                        <h4>📊 أداء الموظفين</h4>
+                        <p>تقييمات أداء الفرق المختلفة</p>
+                    </div>
+                    <div class="data-option" data-type="budget">
+                        <h4>💰 توزيع الميزانية</h4>
+                        <p>تخصيص ميزانية الأقسام المختلفة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chart Comparison Section -->
+    <section class="quick-access-section">
+        <div class="container">
+            <h2 class="section-title">مقارنة الرسوم البيانية</h2>
+            <p class="section-description">
+                شاهد نفس البيانات معروضة بطرق مختلفة واكتشف الفروقات
+            </p>
+
+            <div class="chart-selector">
+                <button class="chart-btn active" data-chart="line">📈 خطي</button>
+                <button class="chart-btn" data-chart="bar">📊 أعمدة</button>
+                <button class="chart-btn" data-chart="pie">🥧 دائري</button>
+                <button class="chart-btn" data-chart="area">📈 منطقة</button>
+                <button class="chart-btn" data-chart="radar">🎯 راداري</button>
+                <button class="chart-btn" data-chart="scatter">⚪ نقطي</button>
+            </div>
+
+            <div class="comparison-container" id="comparisonContainer">
+                <!-- Charts will be dynamically generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Insights -->
+    <section id="comparison-guide" class="data-types-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">رؤى المقارنة</h2>
+                <p class="section-description">
+                    فهم عميق لمتى وكيف تستخدم كل نوع من الرسوم البيانية
+                </p>
+            </div>
+
+            <div class="comparison-insights">
+                <div class="insight-grid">
+                    <div class="insight-card">
+                        <div class="insight-icon">📈</div>
+                        <h3 class="insight-title">الرسوم الخطية</h3>
+                        <p class="insight-text">
+                            مثالية لإظهار الاتجاهات عبر الزمن. تساعد في تتبع التغييرات التدريجية 
+                            وتحديد الأنماط والموسمية في البيانات.
+                        </p>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon">📊</div>
+                        <h3 class="insight-title">الرسوم العمودية</h3>
+                        <p class="insight-text">
+                            الأفضل لمقارنة القيم بين فئات مختلفة. سهلة القراءة ومناسبة 
+                            للمقارنات المباشرة بين العناصر.
+                        </p>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon">🥧</div>
+                        <h3 class="insight-title">الرسوم الدائرية</h3>
+                        <p class="insight-text">
+                            مثالية لإظهار النسب والحصص من الكل. فعالة عندما تريد إظهار 
+                            كيف تتوزع الأجزاء على المجموع الكلي.
+                        </p>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon">📈</div>
+                        <h3 class="insight-title">رسوم المنطقة</h3>
+                        <p class="insight-text">
+                            تجمع بين مزايا الخطوط والأعمدة. ممتازة لإظهار الحجم الإجمالي 
+                            والاتجاهات معاً، خاصة للبيانات المتراكمة.
+                        </p>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon">🎯</div>
+                        <h3 class="insight-title">الرسوم الرادارية</h3>
+                        <p class="insight-text">
+                            مثالية لمقارنة عدة متغيرات في وقت واحد. تظهر نقاط القوة 
+                            والضعف عبر عدة أبعاد مختلفة.
+                        </p>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon">⚪</div>
+                        <h3 class="insight-title">الرسوم النقطية</h3>
+                        <p class="insight-text">
+                            الأفضل لإظهار العلاقة بين متغيرين. تساعد في اكتشاف الارتباطات 
+                            والأنماط غير المتوقعة في البيانات.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Practices Section -->
+    <section class="quick-access-section">
+        <div class="container">
+            <h2 class="section-title">أفضل ممارسات المقارنة</h2>
+            <div class="quick-access-grid">
+                <div class="quick-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>حدد الهدف أولاً</h3>
+                    <p>ابدأ بتحديد الرسالة التي تريد إيصالها قبل اختيار نوع الرسم</p>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">👥</div>
+                    <h3>اعرف جمهورك</h3>
+                    <p>اختر الرسم الذي يناسب مستوى خبرة جمهورك في قراءة البيانات</p>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">🔍</div>
+                    <h3>وضوح البيانات</h3>
+                    <p>تأكد أن الرسم يجعل البيانات أوضح وليس أكثر تعقيداً</p>
+                </div>
+                
+                <div class="quick-card">
+                    <div class="card-icon">⚖️</div>
+                    <h3>اختبر عدة خيارات</h3>
+                    <p>جرب أنواع مختلفة من الرسوم واختر الأكثر فعالية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Side-by-Side Detailed Comparison -->
+    <section class="data-types-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">مقارنة تفصيلية جنباً إلى جنب</h2>
+                <p class="section-description">
+                    مقارنة شاملة بين أنواع الرسوم البيانية من جميع الجوانب
+                </p>
+            </div>
+
+            <div class="detailed-comparison-matrix">
+                <div class="comparison-selector">
+                    <h3>اختر الرسوم للمقارنة:</h3>
+                    <div class="chart-selection-grid">
+                        <label class="chart-checkbox">
+                            <input type="checkbox" value="line" checked>
+                            <span class="checkbox-label">📈 خطي</span>
+                        </label>
+                        <label class="chart-checkbox">
+                            <input type="checkbox" value="bar" checked>
+                            <span class="checkbox-label">📊 أعمدة</span>
+                        </label>
+                        <label class="chart-checkbox">
+                            <input type="checkbox" value="pie">
+                            <span class="checkbox-label">🥧 دائري</span>
+                        </label>
+                        <label class="chart-checkbox">
+                            <input type="checkbox" value="area">
+                            <span class="checkbox-label">📈 منطقة</span>
+                        </label>
+                        <label class="chart-checkbox">
+                            <input type="checkbox" value="radar">
+                            <span class="checkbox-label">🎯 راداري</span>
+                        </label>
+                        <label class="chart-checkbox">
+                            <input type="checkbox" value="scatter">
+                            <span class="checkbox-label">⚪ نقطي</span>
+                        </label>
+                        <label class="chart-checkbox">
+                            <input type="checkbox" value="donut">
+                            <span class="checkbox-label">🍩 حلقي</span>
+                        </label>
+                        <label class="chart-checkbox">
+                            <input type="checkbox" value="bubble">
+                            <span class="checkbox-label">🫧 فقاعي</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="comparison-table-container">
+                    <table class="comparison-table" id="comparisonTable">
+                        <thead>
+                            <tr>
+                                <th class="criteria-header">معايير المقارنة</th>
+                                <th class="chart-header line-header">📈 خطي</th>
+                                <th class="chart-header bar-header">📊 أعمدة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="criteria-cell">سهولة القراءة</td>
+                                <td class="rating-cell line-cell">
+                                    <div class="rating-stars">★★★★☆</div>
+                                    <span class="rating-text">4/5</span>
+                                </td>
+                                <td class="rating-cell bar-cell">
+                                    <div class="rating-stars">★★★★★</div>
+                                    <span class="rating-text">5/5</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="criteria-cell">دقة المقارنة</td>
+                                <td class="rating-cell line-cell">
+                                    <div class="rating-stars">★★★☆☆</div>
+                                    <span class="rating-text">3/5</span>
+                                </td>
+                                <td class="rating-cell bar-cell">
+                                    <div class="rating-stars">★★★★★</div>
+                                    <span class="rating-text">5/5</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="criteria-cell">إظهار الاتجاهات</td>
+                                <td class="rating-cell line-cell">
+                                    <div class="rating-stars">★★★★★</div>
+                                    <span class="rating-text">5/5</span>
+                                </td>
+                                <td class="rating-cell bar-cell">
+                                    <div class="rating-stars">★★☆☆☆</div>
+                                    <span class="rating-text">2/5</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="criteria-cell">مناسب للبيانات الكثيرة</td>
+                                <td class="rating-cell line-cell">
+                                    <div class="rating-stars">★★★★☆</div>
+                                    <span class="rating-text">4/5</span>
+                                </td>
+                                <td class="rating-cell bar-cell">
+                                    <div class="rating-stars">★★★☆☆</div>
+                                    <span class="rating-text">3/5</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="criteria-cell">التفاعلية</td>
+                                <td class="rating-cell line-cell">
+                                    <div class="rating-stars">★★★★☆</div>
+                                    <span class="rating-text">4/5</span>
+                                </td>
+                                <td class="rating-cell bar-cell">
+                                    <div class="rating-stars">★★★★☆</div>
+                                    <span class="rating-text">4/5</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="criteria-cell">سرعة الفهم</td>
+                                <td class="rating-cell line-cell">
+                                    <div class="rating-stars">★★★★☆</div>
+                                    <span class="rating-text">4/5</span>
+                                </td>
+                                <td class="rating-cell bar-cell">
+                                    <div class="rating-stars">★★★★★</div>
+                                    <span class="rating-text">5/5</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="criteria-cell">مناسب للعروض</td>
+                                <td class="rating-cell line-cell">
+                                    <div class="rating-stars">★★★★☆</div>
+                                    <span class="rating-text">4/5</span>
+                                </td>
+                                <td class="rating-cell bar-cell">
+                                    <div class="rating-stars">★★★★★</div>
+                                    <span class="rating-text">5/5</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="criteria-cell">التصميم المتجاوب</td>
+                                <td class="rating-cell line-cell">
+                                    <div class="rating-stars">★★★★☆</div>
+                                    <span class="rating-text">4/5</span>
+                                </td>
+                                <td class="rating-cell bar-cell">
+                                    <div class="rating-stars">★★★★☆</div>
+                                    <span class="rating-text">4/5</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Case Comparison -->
+    <section class="quick-access-section">
+        <div class="container">
+            <h2 class="section-title">مقارنة حالات الاستخدام</h2>
+            <p class="section-description">
+                متى تستخدم كل نوع من الرسوم؟ مقارنة عملية للاستخدامات المختلفة
+            </p>
+            
+            <div class="use-case-comparison">
+                <div class="use-case-tabs">
+                    <div class="use-case-tab active" data-usecase="trends">📈 إظهار الاتجاهات</div>
+                    <div class="use-case-tab" data-usecase="compare">⚖️ مقارنة القيم</div>
+                    <div class="use-case-tab" data-usecase="parts">🥧 إظهار الأجزاء</div>
+                    <div class="use-case-tab" data-usecase="relationship">🔗 إظهار العلاقات</div>
+                    <div class="use-case-tab" data-usecase="distribution">📊 توزيع البيانات</div>
+                </div>
+
+                <div class="use-case-content">
+                    <div class="use-case-panel active" data-usecase="trends">
+                        <h3>📈 أفضل الرسوم لإظهار الاتجاهات</h3>
+                        <div class="use-case-grid">
+                            <div class="use-case-item excellent">
+                                <div class="use-case-chart">📈</div>
+                                <h4>الرسم الخطي</h4>
+                                <div class="use-case-rating excellent">ممتاز</div>
+                                <p>الأفضل لإظهار التغييرات عبر الزمن والاتجاهات الواضحة</p>
+                                <ul class="use-case-points">
+                                    <li>✅ اتجاهات واضحة</li>
+                                    <li>✅ تغييرات زمنية</li>
+                                    <li>✅ بيانات مستمرة</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="use-case-item good">
+                                <div class="use-case-chart">📈</div>
+                                <h4>رسم المنطقة</h4>
+                                <div class="use-case-rating good">جيد</div>
+                                <p>مناسب للاتجاهات مع إظهار الحجم الإجمالي</p>
+                                <ul class="use-case-points">
+                                    <li>✅ اتجاهات + حجم</li>
+                                    <li>✅ بيانات متراكمة</li>
+                                    <li>⚠️ قد يخفي التفاصيل</li>
+                                </ul>
+                            </div>
+
+                            <div class="use-case-item average">
+                                <div class="use-case-chart">📊</div>
+                                <h4>الرسم العمودي</h4>
+                                <div class="use-case-rating average">متوسط</div>
+                                <p>يُظهر الاتجاه لكن ليس بوضوح الخطوط</p>
+                                <ul class="use-case-points">
+                                    <li>✅ مقارنة نقطية</li>
+                                    <li>⚠️ اتجاه أقل وضوحاً</li>
+                                    <li>❌ ليس للبيانات المستمرة</li>
+                                </ul>
+                            </div>
+
+                            <div class="use-case-item poor">
+                                <div class="use-case-chart">🥧</div>
+                                <h4>الرسم الدائري</h4>
+                                <div class="use-case-rating poor">ضعيف</div>
+                                <p>غير مناسب إطلاقاً لإظهار الاتجاهات الزمنية</p>
+                                <ul class="use-case-points">
+                                    <li>❌ لا يُظهر الزمن</li>
+                                    <li>❌ لا يُظهر التغيير</li>
+                                    <li>❌ فقط للنسب الثابتة</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="use-case-panel" data-usecase="compare">
+                        <h3>⚖️ أفضل الرسوم لمقارنة القيم</h3>
+                        <div class="use-case-grid">
+                            <div class="use-case-item excellent">
+                                <div class="use-case-chart">📊</div>
+                                <h4>الرسم العمودي</h4>
+                                <div class="use-case-rating excellent">ممتاز</div>
+                                <p>الأدق في مقارنة القيم المختلفة بصرياً</p>
+                                <ul class="use-case-points">
+                                    <li>✅ مقارنة دقيقة</li>
+                                    <li>✅ سهل القراءة</li>
+                                    <li>✅ واضح للجميع</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="use-case-item good">
+                                <div class="use-case-chart">📊</div>
+                                <h4>الرسم الأفقي</h4>
+                                <div class="use-case-rating good">جيد</div>
+                                <p>مفيد عندما تكون أسماء الفئات طويلة</p>
+                                <ul class="use-case-points">
+                                    <li>✅ أسماء طويلة</li>
+                                    <li>✅ مقارنة واضحة</li>
+                                    <li>⚠️ أقل شيوعاً</li>
+                                </ul>
+                            </div>
+
+                            <div class="use-case-item average">
+                                <div class="use-case-chart">⚪</div>
+                                <h4>الرسم النقطي</h4>
+                                <div class="use-case-rating average">متوسط</div>
+                                <p>مناسب للمقارنة مع متغير إضافي</p>
+                                <ul class="use-case-points">
+                                    <li>✅ متغيرات متعددة</li>
+                                    <li>⚠️ يحتاج تفسير</li>
+                                    <li>⚠️ أقل دقة بصرية</li>
+                                </ul>
+                            </div>
+
+                            <div class="use-case-item poor">
+                                <div class="use-case-chart">📈</div>
+                                <h4>الرسم الخطي</h4>
+                                <div class="use-case-rating poor">ضعيف</div>
+                                <p>ليس مصمماً للمقارنة المباشرة للقيم</p>
+                                <ul class="use-case-points">
+                                    <li>❌ مقارنة غير دقيقة</li>
+                                    <li>❌ يشير للاستمرارية</li>
+                                    <li>❌ مضلل للفئات</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="use-case-panel" data-usecase="parts">
+                        <h3>🥧 أفضل الرسوم لإظهار الأجزاء من الكل</h3>
+                        <div class="use-case-grid">
+                            <div class="use-case-item excellent">
+                                <div class="use-case-chart">🥧</div>
+                                <h4>الرسم الدائري</h4>
+                                <div class="use-case-rating excellent">ممتاز</div>
+                                <p>الأفضل لإظهار النسب والحصص من المجموع</p>
+                                <ul class="use-case-points">
+                                    <li>✅ نسب واضحة</li>
+                                    <li>✅ مفهوم بديهي</li>
+                                    <li>⚠️ حتى 5 فئات فقط</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="use-case-item excellent">
+                                <div class="use-case-chart">🍩</div>
+                                <h4>الرسم الحلقي</h4>
+                                <div class="use-case-rating excellent">ممتاز</div>
+                                <p>نسخة محسنة من الدائري مع مساحة للمعلومات</p>
+                                <ul class="use-case-points">
+                                    <li>✅ نسب واضحة</li>
+                                    <li>✅ مساحة للنص</li>
+                                    <li>✅ تصميم عصري</li>
+                                </ul>
+                            </div>
+
+                            <div class="use-case-item good">
+                                <div class="use-case-chart">📊</div>
+                                <h4>الأعمدة المكدسة</h4>
+                                <div class="use-case-rating good">جيد</div>
+                                <p>يُظهر الأجزاء مع إمكانية المقارنة بين المجموعات</p>
+                                <ul class="use-case-points">
+                                    <li>✅ أجزاء + مقارنة</li>
+                                    <li>✅ فئات متعددة</li>
+                                    <li>⚠️ أصعب في القراءة</li>
+                                </ul>
+                            </div>
+
+                            <div class="use-case-item average">
+                                <div class="use-case-chart">🌳</div>
+                                <h4>خريطة الأشجار</h4>
+                                <div class="use-case-rating average">متوسط</div>
+                                <p>جيد للأجزاء الهرمية والفئات المتداخلة</p>
+                                <ul class="use-case-points">
+                                    <li>✅ بيانات هرمية</li>
+                                    <li>✅ استغلال المساحة</li>
+                                    <li>⚠️ صعب الفهم</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="use-case-panel" data-usecase="relationship">
+                        <h3>🔗 أفضل الرسوم لإظهار العلاقات</h3>
+                        <div class="use-case-grid">
+                            <div class="use-case-item excellent">
+                                <div class="use-case-chart">⚪</div>
+                                <h4>الرسم النقطي</h4>
+                                <div class="use-case-rating excellent">ممتاز</div>
+                                <p>الأفضل لإظهار الارتباط بين متغيرين</p>
+                                <ul class="use-case-points">
+                                    <li>✅ ارتباط واضح</li>
+                                    <li>✅ اكتشاف الأنماط</li>
+                                    <li>✅ القيم الشاذة</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="use-case-item excellent">
+                                <div class="use-case-chart">🫧</div>
+                                <h4>الرسم الفقاعي</h4>
+                                <div class="use-case-rating excellent">ممتاز</div>
+                                <p>يُظهر العلاقة بين ثلاثة متغيرات</p>
+                                <ul class="use-case-points">
+                                    <li>✅ ثلاثة متغيرات</li>
+                                    <li>✅ علاقات معقدة</li>
+                                    <li>⚠️ يحتاج تفسير</li>
+                                </ul>
+                            </div>
+
+                            <div class="use-case-item good">
+                                <div class="use-case-chart">🌡️</div>
+                                <h4>الخريطة الحرارية</h4>
+                                <div class="use-case-rating good">جيد</div>
+                                <p>ممتاز لإظهار العلاقات في البيانات الجدولية</p>
+                                <ul class="use-case-points">
+                                    <li>✅ أنماط واضحة</li>
+                                    <li>✅ بيانات كثيفة</li>
+                                    <li>⚠️ يحتاج مقياس لوني</li>
+                                </ul>
+                            </div>
+
+                            <div class="use-case-item average">
+                                <div class="use-case-chart">📈</div>
+                                <h4>الخطوط المتعددة</h4>
+                                <div class="use-case-rating average">متوسط</div>
+                                <p>يُظهر علاقة المتغيرات عبر الزمن</p>
+                                <ul class="use-case-points">
+                                    <li>✅ علاقات زمنية</li>
+                                    <li>⚠️ قد يكون مزدحماً</li>
+                                    <li>⚠️ صعب مع خطوط كثيرة</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="use-case-panel" data-usecase="distribution">
+                        <h3>📊 أفضل الرسوم لإظهار توزيع البيانات</h3>
+                        <div class="use-case-grid">
+                            <div class="use-case-item excellent">
+                                <div class="use-case-chart">📊</div>
+                                <h4>المدرج التكراري</h4>
+                                <div class="use-case-rating excellent">ممتاز</div>
+                                <p>الأفضل لإظهار توزيع البيانات المستمرة</p>
+                                <ul class="use-case-points">
+                                    <li>✅ توزيع واضح</li>
+                                    <li>✅ تكرارات الفئات</li>
+                                    <li>✅ الشكل العام للبيانات</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="use-case-item excellent">
+                                <div class="use-case-chart">📦</div>
+                                <h4>رسم الصندوق</h4>
+                                <div class="use-case-rating excellent">ممتاز</div>
+                                <p>يُظهر التوزيع والقيم الإحصائية الأساسية</p>
+                                <ul class="use-case-points">
+                                    <li>✅ الوسيط والربعيات</li>
+                                    <li>✅ القيم الشاذة</li>
+                                    <li>✅ مقارنة توزيعات</li>
+                                </ul>
+                            </div>
+
+                            <div class="use-case-item good">
+                                <div class="use-case-chart">🎻</div>
+                                <h4>رسم الكمان</h4>
+                                <div class="use-case-rating good">جيد</div>
+                                <p>يجمع بين الصندوق وكثافة التوزيع</p>
+                                <ul class="use-case-points">
+                                    <li>✅ كثافة التوزيع</li>
+                                    <li>✅ معلومات تفصيلية</li>
+                                    <li>⚠️ معقد للمبتدئين</li>
+                                </ul>
+                            </div>
+
+                            <div class="use-case-item average">
+                                <div class="use-case-chart">⚪</div>
+                                <h4>الرسم النقطي</h4>
+                                <div class="use-case-rating average">متوسط</div>
+                                <p>مفيد لتوزيع البيانات مع متغير آخر</p>
+                                <ul class="use-case-points">
+                                    <li>✅ توزيع ثنائي الأبعاد</li>
+                                    <li>⚠️ قد يكون مزدحماً</li>
+                                    <li>⚠️ لا يُظهر الكثافة</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Comparison Features -->
+    <section class="data-types-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">أدوات مقارنة متقدمة</h2>
+                <p class="section-description">
+                    استكشف مميزات متقدمة لفهم أعمق للرسوم البيانية المختلفة
+                </p>
+            </div>
+
+            <div class="advanced-tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">🎛️</div>
+                    <h3>محاكي البيانات التفاعلي</h3>
+                    <p>قم بتعديل البيانات ومشاهدة التغييرات فوراً</p>
+                    <div class="data-simulator">
+                        <h4>قم بتعديل القيم:</h4>
+                        <div class="simulator-controls">
+                            <div class="value-control">
+                                <label>القيمة 1:</label>
+                                <input type="range" min="0" max="500" value="120" class="sim-slider" data-index="0">
+                                <span class="sim-value">120</span>
+                            </div>
+                            <div class="value-control">
+                                <label>القيمة 2:</label>
+                                <input type="range" min="0" max="500" value="190" class="sim-slider" data-index="1">
+                                <span class="sim-value">190</span>
+                            </div>
+                            <div class="value-control">
+                                <label>القيمة 3:</label>
+                                <input type="range" min="0" max="500" value="300" class="sim-slider" data-index="2">
+                                <span class="sim-value">300</span>
+                            </div>
+                            <div class="value-control">
+                                <label>القيمة 4:</label>
+                                <input type="range" min="0" max="500" value="250" class="sim-slider" data-index="3">
+                                <span class="sim-value">250</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">📏</div>
+                    <h3>مقياس فعالية الرسم</h3>
+                    <p>تقييم آلي لمدى ملاءمة كل رسم لبياناتك</p>
+                    <div class="effectiveness-meter">
+                        <div class="meter-item">
+                            <span class="meter-label">الرسم الخطي:</span>
+                            <div class="meter-bar">
+                                <div class="meter-fill" style="width: 85%;" data-chart="line"></div>
+                            </div>
+                            <span class="meter-score">85%</span>
+                        </div>
+                        <div class="meter-item">
+                            <span class="meter-label">الرسم العمودي:</span>
+                            <div class="meter-bar">
+                                <div class="meter-fill" style="width: 92%;" data-chart="bar"></div>
+                            </div>
+                            <span class="meter-score">92%</span>
+                        </div>
+                        <div class="meter-item">
+                            <span class="meter-label">الرسم الدائري:</span>
+                            <div class="meter-bar">
+                                <div class="meter-fill" style="width: 65%;" data-chart="pie"></div>
+                            </div>
+                            <span class="meter-score">65%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">🎨</div>
+                    <h3>محرر الألوان التفاعلي</h3>
+                    <p>جرب ألوان مختلفة وانظر تأثيرها على الرسوم</p>
+                    <div class="color-editor">
+                        <div class="color-presets">
+                            <div class="preset-btn active" data-preset="default">الافتراضي</div>
+                            <div class="preset-btn" data-preset="corporate">مؤسسي</div>
+                            <div class="preset-btn" data-preset="vibrant">حيوي</div>
+                            <div class="preset-btn" data-preset="pastel">هادئ</div>
+                        </div>
+                        <div class="custom-colors">
+                            <div class="color-picker-group">
+                                <label>لون أساسي:</label>
+                                <input type="color" value="#3b82f6" class="custom-color" data-role="primary">
+                            </div>
+                            <div class="color-picker-group">
+                                <label>لون ثانوي:</label>
+                                <input type="color" value="#10b981" class="custom-color" data-role="secondary">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Chart Analysis -->
+    <section class="quick-access-section">
+        <div class="container">
+            <h2 class="section-title">تحليل مفصل للرسوم البيانية</h2>
+            <p class="section-description">
+                فهم عميق لخصائص ومجالات استخدام كل نوع من الرسوم
+            </p>
+            
+            <div class="detailed-analysis">
+                <div class="analysis-tabs">
+                    <div class="tab-btn active" data-tab="scenarios">سيناريوهات الاستخدام</div>
+                    <div class="tab-btn" data-tab="psychology">علم النفس البصري</div>
+                    <div class="tab-btn" data-tab="accessibility">إمكانية الوصول</div>
+                    <div class="tab-btn" data-tab="performance">الأداء والسرعة</div>
+                </div>
+
+                <div class="tab-content active" data-tab="scenarios">
+                    <div class="scenarios-grid">
+                        <div class="scenario-card">
+                            <h4>📈 العروض التقديمية التنفيذية</h4>
+                            <div class="scenario-recommendations">
+                                <div class="recommend">✅ الأعمدة البسيطة</div>
+                                <div class="recommend">✅ الخطوط الواضحة</div>
+                                <div class="avoid">❌ الرسوم المعقدة</div>
+                                <div class="avoid">❌ الألوان الكثيرة</div>
+                            </div>
+                            <p>التركيز على الوضوح والرسالة المباشرة</p>
+                        </div>
+
+                        <div class="scenario-card">
+                            <h4>📊 التقارير التحليلية</h4>
+                            <div class="scenario-recommendations">
+                                <div class="recommend">✅ الرسوم المركبة</div>
+                                <div class="recommend">✅ المقاييس المتعددة</div>
+                                <div class="neutral">⚪ التفاصيل الدقيقة</div>
+                                <div class="avoid">❌ الإفراط في التبسيط</div>
+                            </div>
+                            <p>إظهار العلاقات المعقدة والاتجاهات المتعددة</p>
+                        </div>
+
+                        <div class="scenario-card">
+                            <h4>🌐 المنصات الرقمية</h4>
+                            <div class="scenario-recommendations">
+                                <div class="recommend">✅ التفاعلية</div>
+                                <div class="recommend">✅ التصميم المتجاوب</div>
+                                <div class="recommend">✅ التحديث الفوري</div>
+                                <div class="avoid">❌ الصور الثابتة</div>
+                            </div>
+                            <p>تجربة مستخدم تفاعلية وديناميكية</p>
+                        </div>
+
+                        <div class="scenario-card">
+                            <h4>📱 التطبيقات المحمولة</h4>
+                            <div class="scenario-recommendations">
+                                <div class="recommend">✅ الرسوم البسيطة</div>
+                                <div class="recommend">✅ الألوان المتباينة</div>
+                                <div class="avoid">❌ النصوص الصغيرة</div>
+                                <div class="avoid">❌ التفاصيل المعقدة</div>
+                            </div>
+                            <p>تحسين للشاشات الصغيرة واللمس</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" data-tab="psychology">
+                    <div class="psychology-insights">
+                        <div class="insight-row">
+                            <div class="insight-visual">📈</div>
+                            <div class="insight-content">
+                                <h4>الرسوم الخطية وإدراك الاتجاه</h4>
+                                <p>الدماغ البشري يتعرف على الاتجاهات بسرعة 250 مللي ثانية. الخطوط المائلة تُشير للتغيير، بينما الخطوط المسطحة تدل على الاستقرار.</p>
+                                <div class="insight-tips">
+                                    <span class="tip">💡 استخدم الخطوط السميكة للاتجاهات المهمة</span>
+                                    <span class="tip">💡 تجنب الخطوط المتقطعة في البيانات المستمرة</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="insight-row">
+                            <div class="insight-visual">📊</div>
+                            <div class="insight-content">
+                                <h4>الأعمدة ومقارنة الأحجام</h4>
+                                <p>العين تقارن الارتفاعات بدقة أكبر من المساحات. لذلك الأعمدة أفضل من الدوائر للمقارنات الدقيقة.</p>
+                                <div class="insight-tips">
+                                    <span class="tip">💡 ابدأ المحور من الصفر لتجنب التضليل</span>
+                                    <span class="tip">💡 استخدم ألوان متدرجة للقيم المرتبة</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="insight-row">
+                            <div class="insight-visual">🥧</div>
+                            <div class="insight-content">
+                                <h4>الدوائر وإدراك النسب</h4>
+                                <p>الدماغ يواجه صعوبة في مقارنة الزوايا والمساحات. الدوائر فعالة للنسب الكبيرة فقط (+10%).</p>
+                                <div class="insight-tips">
+                                    <span class="tip">💡 لا تستخدم أكثر من 5 شرائح</span>
+                                    <span class="tip">💡 ابدأ بأكبر شريحة من الساعة 12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" data-tab="accessibility">
+                    <div class="accessibility-guide">
+                        <div class="access-category">
+                            <h4>🎨 إرشادات الألوان</h4>
+                            <div class="access-checklist">
+                                <div class="check-item">
+                                    <span class="check-icon">✅</span>
+                                    <span>نسبة تباين 4.5:1 على الأقل للنصوص</span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon">✅</span>
+                                    <span>لا تعتمد على اللون وحده لنقل المعلومات</span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon">✅</span>
+                                    <span>اختبر الرسوم مع محاكي عمى الألوان</span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon">⚠️</span>
+                                    <span>تجنب الأحمر والأخضر كألوان وحيدة للتمييز</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="access-category">
+                            <h4>📱 إمكانية الوصول التقني</h4>
+                            <div class="access-checklist">
+                                <div class="check-item">
+                                    <span class="check-icon">✅</span>
+                                    <span>نصوص بديلة (Alt Text) لجميع الرسوم</span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon">✅</span>
+                                    <span>إمكانية التنقل باستخدام لوحة المفاتيح</span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon">✅</span>
+                                    <span>جداول بيانات كبديل للرسوم المعقدة</span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon">⚠️</span>
+                                    <span>تجنب الرسوم التي تعتمد على الحركة فقط</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="access-category">
+                            <h4>👥 التصميم الشامل</h4>
+                            <div class="access-checklist">
+                                <div class="check-item">
+                                    <span class="check-icon">✅</span>
+                                    <span>خطوط واضحة وحجم مناسب (12px+)</span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon">✅</span>
+                                    <span>أنماط ورموز إضافية مع الألوان</span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon">✅</span>
+                                    <span>مساحة كافية بين العناصر</span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon">⚠️</span>
+                                    <span>اختبر مع مستخدمين من خلفيات متنوعة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" data-tab="performance">
+                    <div class="performance-metrics">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>⚡ سرعة التحميل</h4>
+                                <div class="metric-badge excellent">ممتاز</div>
+                            </div>
+                            <div class="metric-details">
+                                <div class="metric-row">
+                                    <span>الرسوم البسيطة (SVG):</span>
+                                    <span class="metric-value good">~2KB</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span>الرسوم التفاعلية (Canvas):</span>
+                                    <span class="metric-value average">~15KB</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span>الرسوم المعقدة (WebGL):</span>
+                                    <span class="metric-value poor">~150KB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>🔄 سرعة التحديث</h4>
+                                <div class="metric-badge good">جيد</div>
+                            </div>
+                            <div class="metric-details">
+                                <div class="metric-row">
+                                    <span>تحديث البيانات:</span>
+                                    <span class="metric-value excellent">~50ms</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span>إعادة الرسم:</span>
+                                    <span class="metric-value good">~100ms</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span>التفاعل مع المستخدم:</span>
+                                    <span class="metric-value excellent">~16ms</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>💾 استهلاك الذاكرة</h4>
+                                <div class="metric-badge average">متوسط</div>
+                            </div>
+                            <div class="metric-details">
+                                <div class="metric-row">
+                                    <span>1000 نقطة بيانات:</span>
+                                    <span class="metric-value good">~5MB</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span>10000 نقطة بيانات:</span>
+                                    <span class="metric-value average">~25MB</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span>100000 نقطة بيانات:</span>
+                                    <span class="metric-value poor">~150MB</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chart Selection Wizard -->
+    <section class="data-types-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">معالج اختيار الرسم المثالي</h2>
+                <p class="section-description">
+                    أجب على بعض الأسئلة البسيطة وسنقترح عليك الرسم الأنسب
+                </p>
+            </div>
+
+            <div class="chart-wizard">
+                <div class="wizard-step active" data-step="1">
+                    <h3>ما هو نوع بياناتك؟</h3>
+                    <div class="wizard-options">
+                        <label class="wizard-option">
+                            <input type="radio" name="dataType" value="categorical">
+                            <div class="option-content">
+                                <div class="option-icon">🏷️</div>
+                                <div class="option-text">
+                                    <strong>بيانات فئوية</strong>
+                                    <p>فئات، أسماء، تصنيفات</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wizard-option">
+                            <input type="radio" name="dataType" value="numerical">
+                            <div class="option-content">
+                                <div class="option-icon">🔢</div>
+                                <div class="option-text">
+                                    <strong>بيانات رقمية</strong>
+                                    <p>أرقام، قياسات، كميات</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wizard-option">
+                            <input type="radio" name="dataType" value="temporal">
+                            <div class="option-content">
+                                <div class="option-icon">📅</div>
+                                <div class="option-text">
+                                    <strong>بيانات زمنية</strong>
+                                    <p>تواريخ، أوقات، فترات</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="wizard-step" data-step="2">
+                    <h3>ما هو هدفك من الرسم؟</h3>
+                    <div class="wizard-options">
+                        <label class="wizard-option">
+                            <input type="radio" name="purpose" value="compare">
+                            <div class="option-content">
+                                <div class="option-icon">⚖️</div>
+                                <div class="option-text">
+                                    <strong>مقارنة القيم</strong>
+                                    <p>مقارنة أرقام أو فئات مختلفة</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wizard-option">
+                            <input type="radio" name="purpose" value="trend">
+                            <div class="option-content">
+                                <div class="option-icon">📈</div>
+                                <div class="option-text">
+                                    <strong>إظهار الاتجاه</strong>
+                                    <p>تطور البيانات عبر الزمن</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wizard-option">
+                            <input type="radio" name="purpose" value="proportion">
+                            <div class="option-content">
+                                <div class="option-icon">🥧</div>
+                                <div class="option-text">
+                                    <strong>إظهار النسب</strong>
+                                    <p>أجزاء من الكل أو حصص</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wizard-option">
+                            <input type="radio" name="purpose" value="relationship">
+                            <div class="option-content">
+                                <div class="option-icon">🔗</div>
+                                <div class="option-text">
+                                    <strong>إظهار العلاقات</strong>
+                                    <p>ارتباط بين متغيرات مختلفة</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="wizard-step" data-step="3">
+                    <h3>كم عدد نقاط البيانات لديك؟</h3>
+                    <div class="wizard-options">
+                        <label class="wizard-option">
+                            <input type="radio" name="dataSize" value="small">
+                            <div class="option-content">
+                                <div class="option-icon">🔢</div>
+                                <div class="option-text">
+                                    <strong>قليلة (2-10)</strong>
+                                    <p>بيانات بسيطة ومحدودة</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wizard-option">
+                            <input type="radio" name="dataSize" value="medium">
+                            <div class="option-content">
+                                <div class="option-icon">📊</div>
+                                <div class="option-text">
+                                    <strong>متوسطة (10-50)</strong>
+                                    <p>بيانات معتدلة الحجم</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wizard-option">
+                            <input type="radio" name="dataSize" value="large">
+                            <div class="option-content">
+                                <div class="option-icon">📈</div>
+                                <div class="option-text">
+                                    <strong>كثيرة (50+)</strong>
+                                    <p>بيانات كبيرة ومعقدة</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="wizard-step" data-step="4">
+                    <h3>من هو جمهورك المستهدف؟</h3>
+                    <div class="wizard-options">
+                        <label class="wizard-option">
+                            <input type="radio" name="audience" value="executive">
+                            <div class="option-content">
+                                <div class="option-icon">👔</div>
+                                <div class="option-text">
+                                    <strong>مدراء تنفيذيون</strong>
+                                    <p>يحتاجون معلومات سريعة وواضحة</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wizard-option">
+                            <input type="radio" name="audience" value="technical">
+                            <div class="option-content">
+                                <div class="option-icon">🔬</div>
+                                <div class="option-text">
+                                    <strong>فريق تقني</strong>
+                                    <p>يقدرون التفاصيل والدقة</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wizard-option">
+                            <input type="radio" name="audience" value="general">
+                            <div class="option-content">
+                                <div class="option-icon">👥</div>
+                                <div class="option-text">
+                                    <strong>جمهور عام</strong>
+                                    <p>يحتاجون بساطة ووضوح</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="wizard-controls">
+                    <button class="wizard-btn" id="wizardPrev" disabled>السابق</button>
+                    <div class="wizard-progress">
+                        <span class="progress-current">1</span> من <span class="progress-total">4</span>
+                    </div>
+                    <button class="wizard-btn" id="wizardNext">التالي</button>
+                    <button class="wizard-btn primary" id="wizardSubmit" style="display: none;">احصل على التوصية</button>
+                </div>
+
+                <div class="wizard-result" id="wizardResult" style="display: none;">
+                    <div class="result-header">
+                        <h3>🎯 التوصية المثالية لك</h3>
+                    </div>
+                    <div class="result-content">
+                        <div class="recommended-chart">
+                            <div class="chart-visual" id="recommendedChartIcon">📊</div>
+                            <div class="chart-info">
+                                <h4 id="recommendedChartName">الرسم العمودي</h4>
+                                <p id="recommendedChartReason">الأنسب لمقارنة القيم بوضوح ودقة</p>
+                            </div>
+                            <div class="chart-score">
+                                <div class="score-circle">
+                                    <span id="recommendedScore">95</span>%
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alternative-charts">
+                            <h5>بدائل أخرى مناسبة:</h5>
+                            <div class="alternatives-list" id="alternativesList">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="result-actions">
+                            <button class="action-btn" onclick="restartWizard()">ابدأ من جديد</button>
+                            <button class="action-btn primary" onclick="showComparison()">قارن الخيارات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Comparison -->
+    <section class="quick-access-section">
+        <div class="container">
+            <h2 class="section-title">مقارنة الأداء والكفاءة</h2>
+            <p class="section-description">
+                قارن بين أنواع الرسوم من ناحية الأداء والاستخدام العملي
+            </p>
+            
+            <div class="performance-comparison">
+                <div class="performance-category">
+                    <h3>⚡ السرعة والأداء</h3>
+                    <div class="performance-grid">
+                        <div class="perf-item">
+                            <div class="perf-chart">📊</div>
+                            <h4>الأعمدة والخطوط</h4>
+                            <div class="perf-metrics">
+                                <div class="perf-metric">
+                                    <span class="metric-label">سرعة التحميل:</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 90%;"></div>
+                                    </div>
+                                    <span class="metric-value">سريع جداً</span>
+                                </div>
+                                <div class="perf-metric">
+                                    <span class="metric-label">استهلاك الذاكرة:</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 85%;"></div>
+                                    </div>
+                                    <span class="metric-value">منخفض</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="perf-item">
+                            <div class="perf-chart">🥧</div>
+                            <h4>الدائري والحلقي</h4>
+                            <div class="perf-metrics">
+                                <div class="perf-metric">
+                                    <span class="metric-label">سرعة التحميل:</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 80%;"></div>
+                                    </div>
+                                    <span class="metric-value">سريع</span>
+                                </div>
+                                <div class="perf-metric">
+                                    <span class="metric-label">استهلاك الذاكرة:</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 75%;"></div>
+                                    </div>
+                                    <span class="metric-value">منخفض</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="perf-item">
+                            <div class="perf-chart">⚪</div>
+                            <h4>النقطي والفقاعي</h4>
+                            <div class="perf-metrics">
+                                <div class="perf-metric">
+                                    <span class="metric-label">سرعة التحميل:</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 60%;"></div>
+                                    </div>
+                                    <span class="metric-value">متوسط</span>
+                                </div>
+                                <div class="perf-metric">
+                                    <span class="metric-label">استهلاك الذاكرة:</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 50%;"></div>
+                                    </div>
+                                    <span class="metric-value">عالي</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-category">
+                    <h3>📱 التوافق والوصولية</h3>
+                    <div class="compatibility-grid">
+                        <div class="compat-item">
+                            <h4>🖥️ أجهزة سطح المكتب</h4>
+                            <div class="compat-charts">
+                                <div class="compat-chart excellent">📊 أعمدة</div>
+                                <div class="compat-chart excellent">📈 خطي</div>
+                                <div class="compat-chart good">🥧 دائري</div>
+                                <div class="compat-chart good">⚪ نقطي</div>
+                            </div>
+                        </div>
+                        
+                        <div class="compat-item">
+                            <h4>📱 الهواتف الذكية</h4>
+                            <div class="compat-charts">
+                                <div class="compat-chart good">📊 أعمدة</div>
+                                <div class="compat-chart excellent">🥧 دائري</div>
+                                <div class="compat-chart average">📈 خطي</div>
+                                <div class="compat-chart poor">⚪ نقطي</div>
+                            </div>
+                        </div>
+
+                        <div class="compat-item">
+                            <h4>🖨️ الطباعة</h4>
+                            <div class="compat-charts">
+                                <div class="compat-chart excellent">📊 أعمدة</div>
+                                <div class="compat-chart excellent">📈 خطي</div>
+                                <div class="compat-chart average">🥧 دائري</div>
+                                <div class="compat-chart poor">⚪ نقطي</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-category">
+                    <h3>🎯 سهولة الاستخدام</h3>
+                    <div class="usability-comparison">
+                        <div class="usability-chart">
+                            <canvas id="usabilityChart" width="400" height="300"></canvas>
+                        </div>
+                        <div class="usability-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #3b82f6;"></div>
+                                <span>سهولة الإنشاء</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #10b981;"></div>
+                                <span>سهولة القراءة</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #f59e0b;"></div>
+                                <span>سهولة التحديث</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #ef4444;"></div>
+                                <span>سهولة المشاركة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Learning Module -->
+    <section class="data-types-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">وحدة التعلم التفاعلي</h2>
+                <p class="section-description">
+                    تعلم من خلال التجربة العملية والأمثلة التفاعلية
+                </p>
+            </div>
+
+            <div class="learning-module">
+                <div class="quiz-section">
+                    <h3>🧠 اختبر معرفتك</h3>
+                    <div class="quiz-container">
+                        <div class="question active" data-question="1">
+                            <h4>ما هو أفضل رسم لإظهار تطور المبيعات عبر 12 شهر؟</h4>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="line">
+                                    <span>📈 رسم خطي</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="pie">
+                                    <span>🥧 رسم دائري</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="bar">
+                                    <span>📊 رسم أعمدة</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="question" data-question="2">
+                            <h4>أي رسم أفضل لمقارنة حصص 5 شركات في السوق؟</h4>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="line">
+                                    <span>📈 رسم خطي</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="pie">
+                                    <span>🥧 رسم دائري</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="scatter">
+                                    <span>⚪ رسم نقطي</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="quiz-controls">
+                            <button class="quiz-btn" id="prevQuestion" disabled>السابق</button>
+                            <span class="quiz-progress">1 من 2</span>
+                            <button class="quiz-btn" id="nextQuestion">التالي</button>
+                            <button class="quiz-btn" id="submitQuiz" style="display: none;">إرسال</button>
+                        </div>
+
+                        <div class="quiz-results" style="display: none;">
+                            <div class="result-summary">
+                                <h4>نتائج الاختبار</h4>
+                                <div class="score-display">
+                                    <span class="score-number">0</span>
+                                    <span class="score-total">من 2</span>
+                                </div>
+                                <div class="score-feedback"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-studies">
+                    <h3>📋 دراسات حالة واقعية</h3>
+                    <div class="case-study-tabs">
+                        <div class="case-tab active" data-case="retail">التجارة الإلكترونية</div>
+                        <div class="case-tab" data-case="finance">الخدمات المالية</div>
+                        <div class="case-tab" data-case="healthcare">الرعاية الصحية</div>
+                    </div>
+
+                    <div class="case-content active" data-case="retail">
+                        <h4>🛒 منصة تجارة إلكترونية - تحليل المبيعات</h4>
+                        <div class="case-scenario">
+                            <div class="case-challenge">
+                                <h5>التحدي:</h5>
+                                <p>عرض أداء المبيعات لـ 50 منتج عبر 12 شهر مع إبراز المنتجات الأكثر ربحية والاتجاهات الموسمية.</p>
+                            </div>
+                            <div class="case-solution">
+                                <h5>الحل:</h5>
+                                <div class="solution-steps">
+                                    <div class="step">
+                                        <span class="step-number">1</span>
+                                        <span>رسم خطي متعدد للاتجاهات الزمنية</span>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-number">2</span>
+                                        <span>رسم أعمدة مكدس للمقارنة الشهرية</span>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-number">3</span>
+                                        <span>خريطة حرارية للمنتجات والأشهر</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="case-results">
+                                <h5>النتائج:</h5>
+                                <ul>
+                                    <li>تحسن في تحديد المنتجات الرابحة بـ 40%</li>
+                                    <li>اكتشاف أنماط موسمية جديدة</li>
+                                    <li>تحسين قرارات المخزون والتسويق</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-content" data-case="finance">
+                        <h4>💼 بنك استثماري - تحليل المخاطر</h4>
+                        <div class="case-scenario">
+                            <div class="case-challenge">
+                                <h5>التحدي:</h5>
+                                <p>عرض مخاطر محفظة استثمارية متنوعة مع إظهار العلاقة بين العائد والمخاطر لـ 200 أصل.</p>
+                            </div>
+                            <div class="case-solution">
+                                <h5>الحل:</h5>
+                                <div class="solution-steps">
+                                    <div class="step">
+                                        <span class="step-number">1</span>
+                                        <span>رسم نقطي للعائد مقابل المخاطر</span>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-number">2</span>
+                                        <span>رسم دائري لتوزيع الأصول</span>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-number">3</span>
+                                        <span>رسم راداري لمعايير التقييم</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="case-results">
+                                <h5>النتائج:</h5>
+                                <ul>
+                                    <li>تحسين شفافية المخاطر للعملاء</li>
+                                    <li>تسهيل اتخاذ قرارات الاستثمار</li>
+                                    <li>زيادة ثقة المستثمرين بـ 30%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-content" data-case="healthcare">
+                        <h4>🏥 مستشفى عام - مراقبة الجودة</h4>
+                        <div class="case-scenario">
+                            <div class="case-challenge">
+                                <h5>التحدي:</h5>
+                                <p>مراقبة مؤشرات جودة الرعاية الطبية عبر 15 قسم مختلف مع تتبع التحسينات المستمرة.</p>
+                            </div>
+                            <div class="case-solution">
+                                <h5>الحل:</h5>
+                                <div class="solution-steps">
+                                    <div class="step">
+                                        <span class="step-number">1</span>
+                                        <span>لوحة قيادة تفاعلية بمؤشرات حية</span>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-number">2</span>
+                                        <span>رسوم خطية لتتبع التحسن</span>
+                                    </div>
+                                    <div class="step">
+                                        <span class="step-number">3</span>
+                                        <span>إشارات تحذيرية لونية للمؤشرات الحرجة</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="case-results">
+                                <h5>النتائج:</h5>
+                                <ul>
+                                    <li>تحسين سرعة الاستجابة للحالات الطارئة</li>
+                                    <li>زيادة رضا المرضى بـ 25%</li>
+                                    <li>تقليل الأخطاء الطبية بـ 18%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>� ChartLead</h3>
+                    <p>منصة تفاعلية لاختيار وتصميم الرسوم البيانية المثالية</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>الصفحات</h4>
+                        <ul>
+                            <li><a href="wizard.html">دليل الاختيار</a></li>
+                            <li><a href="compare.html">مقارنة الرسوم</a></li>
+                            <li><a href="guide.html">دليل التصميم</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h4>الموارد</h4>
+                        <ul>
+                            <li><a href="templates.html">قوالب الصناعات</a></li>
+                            <li><a href="colors.html">دليل الألوان</a></li>
+                            <li><a href="../data/">بيانات العينة</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ChartLead - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Sample datasets for comparison
+        const datasets = {
+            sales: {
+                title: "مبيعات الأرباع الأولى",
+                labels: ['يناير', 'فبراير', 'مارس', 'أبريل'],
+                data: [120, 190, 300, 250],
+                description: "مبيعات شهرية بالألف ريال"
+            },
+            market: {
+                title: "حصص السوق",
+                labels: ['الشركة أ', 'الشركة ب', 'الشركة ج', 'أخرى'],
+                data: [35, 25, 20, 20],
+                description: "نسب حصص الشركات في السوق"
+            },
+            performance: {
+                title: "أداء الفرق",
+                labels: ['المبيعات', 'التسويق', 'التطوير', 'الدعم'],
+                data: [85, 92, 78, 88],
+                description: "تقييم الأداء من 100"
+            },
+            budget: {
+                title: "توزيع الميزانية",
+                labels: ['التشغيل', 'التطوير', 'التسويق', 'الطوارئ'],
+                data: [45, 25, 20, 10],
+                description: "نسب توزيع الميزانية"
+            }
+        };
+
+        let currentDataset = 'sales';
+        let currentCharts = ['line', 'bar'];
+        let chartInstances = {}; // Store chart instances to destroy them later
+        let chartTimeouts = {}; // Store timeout IDs to cancel them if needed
+        let updateTimeout = null; // Store update timeout for debouncing
+        let lastUpdateState = null; // Store last update state to avoid unnecessary updates
+
+        // Debug mode flag
+        const DEBUG_MODE = false; // Set to false in production
+
+        function debugLog(message, ...args) {
+            if (DEBUG_MODE) {
+                console.log(message, ...args);
+            }
+        }
+
+        // Chart configurations
+        const chartConfigs = {
+            line: {
+                type: 'line',
+                title: 'الرسم الخطي',
+                description: 'يُظهر الاتجاهات والتغييرات عبر الزمن',
+                pros: ['وضوح الاتجاهات', 'سهل المقارنة', 'يُظهر التغيير التدريجي'],
+                cons: ['لا يُظهر القيم الدقيقة', 'قد يكون مضللاً مع البيانات القليلة']
+            },
+            bar: {
+                type: 'bar',
+                title: 'الرسم العمودي',
+                description: 'مثالي لمقارنة القيم بين فئات مختلفة',
+                pros: ['مقارنة واضحة', 'قراءة دقيقة للقيم', 'مناسب للفئات'],
+                cons: ['لا يُظهر الاتجاهات', 'يحتاج مساحة أكبر مع البيانات الكثيرة']
+            },
+            pie: {
+                type: 'pie',
+                title: 'الرسم الدائري',
+                description: 'يُظهر النسب والحصص من المجموع الكلي',
+                pros: ['وضوح النسب', 'سهل الفهم', 'جذاب بصرياً'],
+                cons: ['صعب مع الفئات الكثيرة', 'لا يُظهر القيم المطلقة', 'صعب المقارنة']
+            },
+            area: {
+                type: 'line',
+                title: 'رسم المنطقة',
+                description: 'يجمع بين مزايا الخطوط مع إظهار الحجم',
+                pros: ['يُظهر الحجم والاتجاه', 'جذاب بصرياً', 'مناسب للبيانات المتراكمة'],
+                cons: ['قد يخفي التفاصيل', 'صعب القراءة مع التداخل']
+            },
+            radar: {
+                type: 'radar',
+                title: 'الرسم الراداري',
+                description: 'مقارنة عدة متغيرات في شكل دائري',
+                pros: ['مقارنة متعددة الأبعاد', 'يُظهر نقاط القوة والضعف', 'توفير مساحة'],
+                cons: ['صعب القراءة', 'مضلل مع البيانات الكثيرة', 'يحتاج تفسير']
+            },
+            scatter: {
+                type: 'scatter',
+                title: 'الرسم النقطي',
+                description: 'يُظهر العلاقة بين متغيرين',
+                pros: ['يُظهر الارتباطات', 'يكشف الأنماط', 'مناسب للبيانات الكبيرة'],
+                cons: ['لا يُظهر الاتجاهات الزمنية', 'يحتاج تفسير', 'قد يكون فوضوياً']
+            }
+        };
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeComparisonPage();
+            createHeroChart();
+        });
+
+        function initializeComparisonPage() {
+            try {
+                setupDataSelector();
+                setupChartSelector();
+                debouncedUpdateComparison();
+            } catch (error) {
+                console.error('Error in initializeComparisonPage:', error);
+            }
+        }
+
+        function setupDataSelector() {
+            try {
+                // Remove existing event listeners first
+                document.querySelectorAll('.data-option').forEach(option => {
+                    option.replaceWith(option.cloneNode(true));
+                });
+                
+                document.querySelectorAll('.data-option').forEach(option => {
+                    option.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        const newDataset = this.dataset.type;
+                        debugLog(`Data option clicked: ${newDataset}`);
+                        
+                        if (currentDataset !== newDataset) {
+                            document.querySelectorAll('.data-option').forEach(opt => opt.classList.remove('active'));
+                            this.classList.add('active');
+                            currentDataset = newDataset;
+                            debugLog('Dataset changed to:', currentDataset);
+                            debouncedUpdateComparison();
+                        }
+                    });
+                });
+            } catch (error) {
+                console.error('Error in setupDataSelector:', error);
+            }
+        }
+
+        function setupChartSelector() {
+            // Remove existing event listeners first
+            document.querySelectorAll('.chart-btn').forEach(btn => {
+                btn.replaceWith(btn.cloneNode(true));
+            });
+            
+            document.querySelectorAll('.chart-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const chartType = this.dataset.chart;
+                    debugLog(`Chart button clicked: ${chartType}`);
+                    
+                    if (this.classList.contains('active')) {
+                        // Don't allow deselecting if it's the only active one
+                        const activeButtons = document.querySelectorAll('.chart-btn.active');
+                        if (activeButtons.length > 1) {
+                            this.classList.remove('active');
+                            currentCharts = currentCharts.filter(chart => chart !== chartType);
+                            debugLog('Removed chart:', chartType, 'Current charts:', currentCharts);
+                            debouncedUpdateComparison();
+                        }
+                    } else {
+                        // Limit to 2 charts maximum
+                        const activeButtons = document.querySelectorAll('.chart-btn.active');
+                        if (activeButtons.length < 2) {
+                            this.classList.add('active');
+                            // Check if chart type is not already in array
+                            if (!currentCharts.includes(chartType)) {
+                                currentCharts.push(chartType);
+                                debugLog('Added chart:', chartType, 'Current charts:', currentCharts);
+                            }
+                        } else {
+                            // Replace the first active chart
+                            const firstActive = activeButtons[0];
+                            const firstChartType = firstActive.dataset.chart;
+                            firstActive.classList.remove('active');
+                            this.classList.add('active');
+                            
+                            // Update currentCharts array
+                            const index = currentCharts.indexOf(firstChartType);
+                            if (index > -1) {
+                                currentCharts[index] = chartType;
+                                debugLog('Replaced chart:', firstChartType, 'with:', chartType, 'Current charts:', currentCharts);
+                            }
+                        }
+                        debouncedUpdateComparison();
+                    }
+                });
+            });
+        }
+
+        function debouncedUpdateComparison() {
+            // Create current state
+            const currentState = {
+                dataset: currentDataset,
+                charts: [...currentCharts].sort() // Sort to ensure consistent comparison
+            };
+            
+            // Check if state actually changed
+            if (lastUpdateState && 
+                lastUpdateState.dataset === currentState.dataset && 
+                JSON.stringify(lastUpdateState.charts) === JSON.stringify(currentState.charts)) {
+                debugLog('No changes detected, skipping update');
+                return;
+            }
+            
+            // Clear any pending update
+            if (updateTimeout) {
+                clearTimeout(updateTimeout);
+                debugLog('Cancelled previous update');
+            }
+            
+            // Schedule new update
+            updateTimeout = setTimeout(() => {
+                debugLog('Executing debounced update');
+                updateComparison();
+                lastUpdateState = currentState; // Store current state after update
+                updateTimeout = null;
+            }, 100); // Increased timeout slightly
+        }
+
+        function updateComparison() {
+            try {
+                debugLog('Updating comparison with charts:', currentCharts);
+                
+                const container = document.getElementById('comparisonContainer');
+                if (!container) {
+                    console.warn('Comparison container not found');
+                    return;
+                }
+                
+                // Cancel any pending chart creation timeouts
+                Object.values(chartTimeouts).forEach(timeoutId => {
+                    if (timeoutId) {
+                        clearTimeout(timeoutId);
+                    }
+                });
+                chartTimeouts = {};
+                
+                // Destroy existing charts
+                Object.values(chartInstances).forEach(chart => {
+                    if (chart && typeof chart.destroy === 'function') {
+                        chart.destroy();
+                    }
+                });
+                chartInstances = {};
+                
+                container.innerHTML = '';
+
+                currentCharts.forEach(chartType => {
+                    debugLog(`Creating chart card for: ${chartType}`);
+                    const chartCard = createChartCard(chartType);
+                    if (chartCard) {
+                        container.appendChild(chartCard);
+                    } else {
+                        console.error(`Failed to create chart card for: ${chartType}`);
+                    }
+                });
+                
+                debugLog('Comparison update completed');
+            } catch (error) {
+                console.error('Error updating comparison:', error);
+            }
+        }
+
+        function createChartCard(chartType) {
+            try {
+                const card = document.createElement('div');
+                card.className = 'comparison-card';
+
+                const config = chartConfigs[chartType];
+                const data = datasets[currentDataset];
+
+                // Create the structure without canvas first
+                card.innerHTML = `
+                    <h3 class="chart-title">${config.title}</h3>
+                    <p class="chart-description">${config.description}</p>
+                    <div class="chart-container" id="container-${chartType}">
+                    </div>
+                    <div class="chart-pros-cons">
+                        <div class="pros">
+                            <h4>✅ المزايا</h4>
+                            <ul>
+                                ${config.pros.map(pro => `<li>${pro}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h4>❌ العيوب</h4>
+                            <ul>
+                                ${config.cons.map(con => `<li>${con}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+
+                // Create canvas element properly
+                const chartContainer = card.querySelector(`#container-${chartType}`);
+                const canvas = document.createElement('canvas');
+                canvas.id = `chart-${chartType}`;
+                canvas.style.maxHeight = '300px';
+                chartContainer.appendChild(canvas);
+
+                // Create chart after DOM is properly set up
+                const timeoutId = setTimeout(() => {
+                    try {
+                        // Check if the canvas still exists before creating chart
+                        const canvas = document.getElementById(`chart-${chartType}`);
+                        if (canvas && canvas.parentNode) {
+                            createChart(chartType, data);
+                        } else {
+                            console.warn(`Canvas for ${chartType} was removed before chart creation`);
+                        }
+                    } catch (error) {
+                        console.error(`Error in delayed chart creation for ${chartType}:`, error);
+                    }
+                    // Remove timeout ID from tracking
+                    delete chartTimeouts[chartType];
+                }, 100);
+                
+                // Store timeout ID for potential cancellation
+                chartTimeouts[chartType] = timeoutId;
+
+                return card;
+            } catch (error) {
+                console.error(`Error creating chart card for ${chartType}:`, error);
+                return null;
+            }
+        }
+
+        function createChart(chartType, data) {
+            try {
+                const canvas = document.getElementById(`chart-${chartType}`);
+                if (!canvas) {
+                    console.warn(`Canvas for ${chartType} chart not found`);
+                    return null;
+                }
+
+                // Destroy existing chart if it exists
+                if (chartInstances[chartType]) {
+                    chartInstances[chartType].destroy();
+                    delete chartInstances[chartType];
+                }
+
+                const ctx = canvas.getContext('2d');
+                if (!ctx) {
+                    console.error(`Cannot get 2D context for ${chartType} chart`);
+                    return null;
+                }
+
+                let chartConfig = {
+                    type: chartConfigs[chartType].type,
+                    data: {
+                        labels: data.labels,
+                        datasets: [{
+                            label: data.description,
+                            data: data.data,
+                            backgroundColor: [
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(16, 185, 129, 0.8)',
+                                'rgba(245, 158, 11, 0.8)',
+                                'rgba(239, 68, 68, 0.8)',
+                                'rgba(139, 92, 246, 0.8)',
+                                'rgba(6, 182, 212, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgba(59, 130, 246, 1)',
+                                'rgba(16, 185, 129, 1)',
+                                'rgba(245, 158, 11, 1)',
+                                'rgba(239, 68, 68, 1)',
+                                'rgba(139, 92, 246, 1)',
+                                'rgba(6, 182, 212, 1)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: chartType === 'pie',
+                                position: 'bottom'
+                            }
+                        },
+                        scales: chartType === 'pie' || chartType === 'radar' ? {} : {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(0,0,0,0.1)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    color: 'rgba(0,0,0,0.1)'
+                                }
+                            }
+                        }
+                    }
+                };
+
+                // Special configurations for different chart types
+                if (chartType === 'area') {
+                    chartConfig.data.datasets[0].fill = true;
+                    chartConfig.data.datasets[0].backgroundColor = 'rgba(59, 130, 246, 0.3)';
+                }
+
+                if (chartType === 'scatter') {
+                    chartConfig.data.datasets[0].backgroundColor = 'rgba(59, 130, 246, 0.6)';
+                    chartConfig.data.datasets[0].borderColor = 'rgba(59, 130, 246, 1)';
+                }
+
+                const chart = new Chart(ctx, chartConfig);
+                
+                // Store chart instance for later destruction
+                chartInstances[chartType] = chart;
+                
+                return chart;
+            } catch (error) {
+                console.error(`Error creating ${chartType} chart:`, error);
+                return null;
+            }
+        }
+
+        let heroChartInstance = null; // Store hero chart instance
+
+        function createHeroChart() {
+            try {
+                const canvas = document.getElementById('heroChart');
+                if (!canvas) {
+                    console.warn('Hero chart canvas not found');
+                    return;
+                }
+
+                // Destroy existing hero chart if it exists
+                if (heroChartInstance) {
+                    heroChartInstance.destroy();
+                    heroChartInstance = null;
+                }
+
+                const ctx = canvas.getContext('2d');
+                
+                heroChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                        datasets: [{
+                            label: 'المبيعات',
+                            data: [120, 190, 300, 250],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }, {
+                            label: 'الأرباح',
+                            data: [80, 120, 200, 180],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                display: false
+                            },
+                            x: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Error creating hero chart:', error);
+            }
+        }
+
+        // Theme toggle functionality
+        document.getElementById('themeToggle')?.addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+            this.textContent = document.body.classList.contains('dark-theme') ? '☀️' : '🌙';
+        });
+
+        // Advanced Tools Functionality
+        function setupAdvancedTools() {
+            setupDataSimulator();
+            setupColorEditor();
+            setupAnalysisTabs();
+            setupQuiz();
+            setupCaseStudies();
+            setupDetailedComparison();
+            setupUseCaseComparison();
+        }
+
+        function setupDetailedComparison() {
+            const checkboxes = document.querySelectorAll('.chart-checkbox input[type="checkbox"]');
+            const comparisonTable = document.getElementById('comparisonTable');
+            
+            // Chart data for detailed comparison
+            const chartData = {
+                line: {
+                    name: '📈 خطي',
+                    ratings: {
+                        readability: 4,
+                        accuracy: 3,
+                        trends: 5,
+                        bigData: 4,
+                        interactive: 4,
+                        understanding: 4,
+                        presentation: 4,
+                        responsive: 4
+                    }
+                },
+                bar: {
+                    name: '📊 أعمدة',
+                    ratings: {
+                        readability: 5,
+                        accuracy: 5,
+                        trends: 2,
+                        bigData: 3,
+                        interactive: 4,
+                        understanding: 5,
+                        presentation: 5,
+                        responsive: 4
+                    }
+                },
+                pie: {
+                    name: '🥧 دائري',
+                    ratings: {
+                        readability: 4,
+                        accuracy: 2,
+                        trends: 1,
+                        bigData: 2,
+                        interactive: 3,
+                        understanding: 5,
+                        presentation: 4,
+                        responsive: 3
+                    }
+                },
+                area: {
+                    name: '📈 منطقة',
+                    ratings: {
+                        readability: 3,
+                        accuracy: 3,
+                        trends: 4,
+                        bigData: 4,
+                        interactive: 3,
+                        understanding: 3,
+                        presentation: 4,
+                        responsive: 4
+                    }
+                },
+                radar: {
+                    name: '🎯 راداري',
+                    ratings: {
+                        readability: 2,
+                        accuracy: 3,
+                        trends: 2,
+                        bigData: 2,
+                        interactive: 4,
+                        understanding: 2,
+                        presentation: 3,
+                        responsive: 3
+                    }
+                },
+                scatter: {
+                    name: '⚪ نقطي',
+                    ratings: {
+                        readability: 3,
+                        accuracy: 4,
+                        trends: 3,
+                        bigData: 5,
+                        interactive: 5,
+                        understanding: 3,
+                        presentation: 3,
+                        responsive: 4
+                    }
+                },
+                donut: {
+                    name: '🍩 حلقي',
+                    ratings: {
+                        readability: 4,
+                        accuracy: 2,
+                        trends: 1,
+                        bigData: 2,
+                        interactive: 3,
+                        understanding: 4,
+                        presentation: 5,
+                        responsive: 4
+                    }
+                },
+                bubble: {
+                    name: '🫧 فقاعي',
+                    ratings: {
+                        readability: 2,
+                        accuracy: 3,
+                        trends: 2,
+                        bigData: 4,
+                        interactive: 5,
+                        understanding: 2,
+                        presentation: 3,
+                        responsive: 3
+                    }
+                }
+            };
+
+            const criteria = {
+                readability: 'سهولة القراءة',
+                accuracy: 'دقة المقارنة',
+                trends: 'إظهار الاتجاهات',
+                bigData: 'مناسب للبيانات الكثيرة',
+                interactive: 'التفاعلية',
+                understanding: 'سرعة الفهم',
+                presentation: 'مناسب للعروض',
+                responsive: 'التصميم المتجاوب'
+            };
+
+            function updateComparisonTable() {
+                const selectedCharts = Array.from(checkboxes)
+                    .filter(cb => cb.checked)
+                    .map(cb => cb.value);
+
+                if (selectedCharts.length === 0) {
+                    comparisonTable.innerHTML = '<p style="text-align: center; padding: 2rem;">اختر رسماً واحداً على الأقل للمقارنة</p>';
+                    return;
+                }
+
+                // Build table HTML
+                let tableHTML = '<thead><tr><th class="criteria-header">معايير المقارنة</th>';
+                selectedCharts.forEach(chart => {
+                    tableHTML += `<th class="chart-header ${chart}-header">${chartData[chart].name}</th>`;
+                });
+                tableHTML += '</tr></thead><tbody>';
+
+                // Add rows for each criterion
+                Object.entries(criteria).forEach(([key, label]) => {
+                    tableHTML += `<tr><td class="criteria-cell">${label}</td>`;
+                    selectedCharts.forEach(chart => {
+                        const rating = chartData[chart].ratings[key];
+                        const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+                        tableHTML += `<td class="rating-cell ${chart}-cell">
+                            <div class="rating-stars">${stars}</div>
+                            <span class="rating-text">${rating}/5</span>
+                        </td>`;
+                    });
+                    tableHTML += '</tr>';
+                });
+
+                tableHTML += '</tbody>';
+                comparisonTable.innerHTML = tableHTML;
+            }
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateComparisonTable);
+            });
+
+            // Initial update
+            updateComparisonTable();
+        }
+
+        function setupUseCaseComparison() {
+            const useCaseTabs = document.querySelectorAll('.use-case-tab');
+            const useCasePanels = document.querySelectorAll('.use-case-panel');
+
+            useCaseTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetUseCase = this.dataset.usecase;
+
+                    // Update active tab
+                    useCaseTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Show corresponding panel
+                    useCasePanels.forEach(panel => {
+                        panel.classList.remove('active');
+                        if (panel.dataset.usecase === targetUseCase) {
+                            panel.classList.add('active');
+                        }
+                    });
+                });
+            });
+        }
+
+        function setupChartWizard() {
+            let currentStep = 1;
+            const totalSteps = 4;
+            const wizardAnswers = {};
+
+            const nextBtn = document.getElementById('wizardNext');
+            const prevBtn = document.getElementById('wizardPrev');
+            const submitBtn = document.getElementById('wizardSubmit');
+
+            nextBtn?.addEventListener('click', function() {
+                const currentStepElement = document.querySelector(`.wizard-step[data-step="${currentStep}"]`);
+                const selectedOption = currentStepElement.querySelector('input[type="radio"]:checked');
+                
+                if (selectedOption) {
+                    // Save answer
+                    const questionName = selectedOption.name;
+                    wizardAnswers[questionName] = selectedOption.value;
+                    
+                    // Move to next step
+                    if (currentStep < totalSteps) {
+                        currentStepElement.classList.remove('active');
+                        currentStep++;
+                        document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.add('active');
+                        updateWizardControls();
+                    }
+                } else {
+                    alert('الرجاء اختيار إجابة قبل المتابعة');
+                }
+            });
+
+            prevBtn?.addEventListener('click', function() {
+                if (currentStep > 1) {
+                    document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.remove('active');
+                    currentStep--;
+                    document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.add('active');
+                    updateWizardControls();
+                }
+            });
+
+            submitBtn?.addEventListener('click', function() {
+                const currentStepElement = document.querySelector(`.wizard-step[data-step="${currentStep}"]`);
+                const selectedOption = currentStepElement.querySelector('input[type="radio"]:checked');
+                
+                if (selectedOption) {
+                    wizardAnswers[selectedOption.name] = selectedOption.value;
+                    showWizardResult(wizardAnswers);
+                } else {
+                    alert('الرجاء اختيار إجابة قبل الحصول على التوصية');
+                }
+            });
+
+            function updateWizardControls() {
+                prevBtn.disabled = currentStep === 1;
+                
+                if (currentStep === totalSteps) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-block';
+                } else {
+                    nextBtn.style.display = 'inline-block';
+                    submitBtn.style.display = 'none';
+                }
+                
+                document.querySelector('.progress-current').textContent = currentStep;
+            }
+
+            function showWizardResult(answers) {
+                const recommendation = getChartRecommendation(answers);
+                const resultElement = document.getElementById('wizardResult');
+                
+                // Hide wizard steps
+                document.querySelectorAll('.wizard-step').forEach(step => step.style.display = 'none');
+                document.querySelector('.wizard-controls').style.display = 'none';
+                
+                // Show result
+                resultElement.style.display = 'block';
+                
+                // Update recommendation display
+                document.getElementById('recommendedChartIcon').textContent = recommendation.icon;
+                document.getElementById('recommendedChartName').textContent = recommendation.name;
+                document.getElementById('recommendedChartReason').textContent = recommendation.reason;
+                document.getElementById('recommendedScore').textContent = recommendation.score;
+                
+                // Update alternatives
+                const alternativesList = document.getElementById('alternativesList');
+                alternativesList.innerHTML = '';
+                recommendation.alternatives.forEach(alt => {
+                    const altElement = document.createElement('div');
+                    altElement.className = 'alternative-item';
+                    altElement.innerHTML = `
+                        <div class="alternative-icon">${alt.icon}</div>
+                        <div class="alternative-info">
+                            <strong>${alt.name}</strong>
+                            <p>${alt.reason}</p>
+                        </div>
+                        <div class="alternative-score">${alt.score}%</div>
+                    `;
+                    alternativesList.appendChild(altElement);
+                });
+            }
+
+            function getChartRecommendation(answers) {
+                // Chart recommendation logic based on answers
+                const recommendations = {
+                    'categorical-compare-small-executive': {
+                        icon: '📊', name: 'الرسم العمودي', score: 95,
+                        reason: 'مثالي لمقارنة الفئات بوضوح للمدراء التنفيذيين',
+                        alternatives: [
+                            {icon: '📊', name: 'رسم أفقي', reason: 'بديل جيد للأسماء الطويلة', score: 85},
+                            {icon: '🥧', name: 'رسم دائري', reason: 'إذا كنت تريد إظهار النسب', score: 75}
+                        ]
+                    },
+                    'numerical-trend-medium-technical': {
+                        icon: '📈', name: 'الرسم الخطي', score: 92,
+                        reason: 'الأفضل لإظهار الاتجاهات في البيانات الرقمية',
+                        alternatives: [
+                            {icon: '📈', name: 'رسم المنطقة', reason: 'يُظهر الحجم مع الاتجاه', score: 88},
+                            {icon: '📊', name: 'رسم أعمدة', reason: 'للمقارنة النقطية', score: 78}
+                        ]
+                    },
+                    'categorical-proportion-small-general': {
+                        icon: '🥧', name: 'الرسم الدائري', score: 90,
+                        reason: 'الأوضح لإظهار النسب للجمهور العام',
+                        alternatives: [
+                            {icon: '🍩', name: 'رسم حلقي', reason: 'تصميم أكثر عصرية', score: 85},
+                            {icon: '📊', name: 'أعمدة مكدسة', reason: 'إذا كنت تريد مقارنة إضافية', score: 75}
+                        ]
+                    }
+                };
+
+                // Create a key from answers
+                const key = `${answers.dataType}-${answers.purpose}-${answers.dataSize}-${answers.audience}`;
+                
+                // Return specific recommendation or default
+                return recommendations[key] || {
+                    icon: '📊', name: 'الرسم العمودي', score: 85,
+                    reason: 'خيار آمن ومناسب لمعظم الحالات',
+                    alternatives: [
+                        {icon: '📈', name: 'رسم خطي', reason: 'إذا كانت البيانات زمنية', score: 80},
+                        {icon: '🥧', name: 'رسم دائري', reason: 'إذا كنت تريد إظهار النسب', score: 75}
+                    ]
+                };
+            }
+        }
+
+        let usabilityChartInstance = null; // Store usability chart instance
+
+        function createUsabilityChart() {
+            const canvas = document.getElementById('usabilityChart');
+            if (!canvas) return;
+
+            // Destroy existing usability chart if it exists
+            if (usabilityChartInstance) {
+                usabilityChartInstance.destroy();
+                usabilityChartInstance = null;
+            }
+
+            const ctx = canvas.getContext('2d');
+            
+            usabilityChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['الأعمدة', 'الخطي', 'الدائري', 'النقطي', 'المنطقة'],
+                    datasets: [{
+                        label: 'سهولة الإنشاء',
+                        data: [5, 4, 4, 3, 3],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 2
+                    }, {
+                        label: 'سهولة القراءة',
+                        data: [5, 4, 4, 3, 3],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 2
+                    }, {
+                        label: 'سهولة التحديث',
+                        data: [4, 5, 3, 4, 4],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        borderWidth: 2
+                    }, {
+                        label: 'سهولة المشاركة',
+                        data: [5, 4, 5, 3, 4],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 5,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        window.restartWizard = function() {
+            // Reset wizard to first step
+            document.querySelectorAll('.wizard-step').forEach((step, index) => {
+                step.style.display = index === 0 ? 'block' : 'none';
+                step.classList.toggle('active', index === 0);
+            });
+            
+            // Reset form inputs
+            document.querySelectorAll('.wizard-step input[type="radio"]').forEach(input => {
+                input.checked = false;
+            });
+            
+            // Show controls, hide result
+            document.querySelector('.wizard-controls').style.display = 'flex';
+            document.getElementById('wizardResult').style.display = 'none';
+            
+            // Reset buttons
+            document.getElementById('wizardPrev').disabled = true;
+            document.getElementById('wizardNext').style.display = 'inline-block';
+            document.getElementById('wizardSubmit').style.display = 'none';
+            document.querySelector('.progress-current').textContent = '1';
+        };
+
+        window.showComparison = function() {
+            // Scroll to comparison section
+            document.getElementById('comparisonContainer').scrollIntoView({behavior: 'smooth'});
+        };
+
+        function setupDataSimulator() {
+            const sliders = document.querySelectorAll('.sim-slider');
+            sliders.forEach(slider => {
+                const valueDisplay = slider.nextElementSibling;
+                
+                slider.addEventListener('input', function() {
+                    valueDisplay.textContent = this.value;
+                    updateSimulatedCharts();
+                });
+            });
+        }
+
+        function updateSimulatedCharts() {
+            const sliders = document.querySelectorAll('.sim-slider');
+            const newData = Array.from(sliders).map(slider => parseInt(slider.value));
+            
+            // Update effectiveness meter based on data variance
+            updateEffectivenessMeter(newData);
+            
+            // Update comparison charts if they exist
+            if (datasets && datasets[currentDataset]) {
+                datasets[currentDataset].data = newData;
+                
+                // Update existing charts with new data
+                Object.keys(chartInstances).forEach(chartType => {
+                    const chart = chartInstances[chartType];
+                    if (chart && chart.data && chart.data.datasets[0]) {
+                        chart.data.datasets[0].data = newData;
+                        chart.update('none'); // Update without animation for better performance
+                    }
+                });
+            }
+        }
+
+        function updateEffectivenessMeter(data) {
+            const variance = calculateVariance(data);
+            const trend = calculateTrend(data);
+            
+            // Calculate effectiveness scores based on data characteristics
+            const lineScore = Math.min(95, 60 + trend * 10 + Math.min(25, variance / 10));
+            const barScore = Math.min(95, 70 + Math.min(25, variance / 15));
+            const pieScore = Math.max(30, 80 - variance / 20);
+            
+            // Update meter fills
+            document.querySelector('.meter-fill[data-chart="line"]').style.width = lineScore + '%';
+            document.querySelector('.meter-fill[data-chart="bar"]').style.width = barScore + '%';
+            document.querySelector('.meter-fill[data-chart="pie"]').style.width = pieScore + '%';
+            
+            // Update score displays
+            document.querySelectorAll('.meter-score')[0].textContent = Math.round(lineScore) + '%';
+            document.querySelectorAll('.meter-score')[1].textContent = Math.round(barScore) + '%';
+            document.querySelectorAll('.meter-score')[2].textContent = Math.round(pieScore) + '%';
+        }
+
+        function calculateVariance(data) {
+            const mean = data.reduce((a, b) => a + b) / data.length;
+            const variance = data.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / data.length;
+            return Math.sqrt(variance);
+        }
+
+        function calculateTrend(data) {
+            if (data.length < 2) return 0;
+            const lastTwo = data.slice(-2);
+            return lastTwo[1] > lastTwo[0] ? 1 : (lastTwo[1] < lastTwo[0] ? -1 : 0);
+        }
+
+        function setupColorEditor() {
+            const presetBtns = document.querySelectorAll('.preset-btn');
+            const customColors = document.querySelectorAll('.custom-color');
+            
+            const colorPresets = {
+                default: ['#3b82f6', '#10b981'],
+                corporate: ['#1f2937', '#374151'],
+                vibrant: ['#ef4444', '#f59e0b'],
+                pastel: ['#a78bfa', '#34d399']
+            };
+            
+            presetBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    presetBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const preset = colorPresets[this.dataset.preset];
+                    if (preset) {
+                        customColors[0].value = preset[0];
+                        customColors[1].value = preset[1];
+                        updateChartColors(preset);
+                    }
+                });
+            });
+
+            customColors.forEach(colorInput => {
+                colorInput.addEventListener('change', function() {
+                    const colors = Array.from(customColors).map(c => c.value);
+                    updateChartColors(colors);
+                });
+            });
+        }
+
+        function updateChartColors(colors) {
+            // Update chart colors if charts exist
+            try {
+                Object.keys(chartInstances).forEach(chartType => {
+                    const chart = chartInstances[chartType];
+                    if (chart && chart.data && chart.data.datasets[0]) {
+                        chart.data.datasets[0].backgroundColor = colors[0] + '80'; // Add transparency
+                        chart.data.datasets[0].borderColor = colors[0];
+                        chart.update('none');
+                    }
+                });
+                
+                // Update hero chart colors
+                if (heroChartInstance && heroChartInstance.data && heroChartInstance.data.datasets) {
+                    heroChartInstance.data.datasets.forEach((dataset, index) => {
+                        if (colors[index]) {
+                            dataset.backgroundColor = colors[index] + '20'; // Light transparency
+                            dataset.borderColor = colors[index];
+                        }
+                    });
+                    heroChartInstance.update('none');
+                }
+            } catch (error) {
+                console.warn('Error updating chart colors:', error);
+            }
+        }
+
+        function setupAnalysisTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetTab = this.dataset.tab;
+                    
+                    // Update active tab button
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.dataset.tab === targetTab) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+        }
+
+        function setupQuiz() {
+            let currentQuestion = 1;
+            const totalQuestions = 2;
+            const answers = {};
+            
+            const nextBtn = document.getElementById('nextQuestion');
+            const prevBtn = document.getElementById('prevQuestion');
+            const submitBtn = document.getElementById('submitQuiz');
+            const progressSpan = document.querySelector('.quiz-progress');
+            
+            nextBtn?.addEventListener('click', function() {
+                if (currentQuestion < totalQuestions) {
+                    // Save current answer
+                    const selectedOption = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+                    if (selectedOption) {
+                        answers[currentQuestion] = selectedOption.value;
+                    }
+                    
+                    // Move to next question
+                    document.querySelector(`.question[data-question="${currentQuestion}"]`).classList.remove('active');
+                    currentQuestion++;
+                    document.querySelector(`.question[data-question="${currentQuestion}"]`).classList.add('active');
+                    
+                    updateQuizButtons();
+                }
+            });
+            
+            prevBtn?.addEventListener('click', function() {
+                if (currentQuestion > 1) {
+                    document.querySelector(`.question[data-question="${currentQuestion}"]`).classList.remove('active');
+                    currentQuestion--;
+                    document.querySelector(`.question[data-question="${currentQuestion}"]`).classList.add('active');
+                    
+                    updateQuizButtons();
+                }
+            });
+            
+            submitBtn?.addEventListener('click', function() {
+                // Save last answer
+                const selectedOption = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+                if (selectedOption) {
+                    answers[currentQuestion] = selectedOption.value;
+                }
+                
+                showQuizResults();
+            });
+            
+            function updateQuizButtons() {
+                prevBtn.disabled = currentQuestion === 1;
+                
+                if (currentQuestion === totalQuestions) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-block';
+                } else {
+                    nextBtn.style.display = 'inline-block';
+                    submitBtn.style.display = 'none';
+                }
+                
+                progressSpan.textContent = `${currentQuestion} من ${totalQuestions}`;
+            }
+            
+            function showQuizResults() {
+                const correctAnswers = {1: 'line', 2: 'pie'};
+                let score = 0;
+                
+                Object.keys(correctAnswers).forEach(q => {
+                    if (answers[q] === correctAnswers[q]) {
+                        score++;
+                    }
+                });
+                
+                document.querySelector('.quiz-container').style.display = 'none';
+                const resultsDiv = document.querySelector('.quiz-results');
+                resultsDiv.style.display = 'block';
+                
+                document.querySelector('.score-number').textContent = score;
+                
+                const feedback = document.querySelector('.score-feedback');
+                if (score === totalQuestions) {
+                    feedback.innerHTML = '<p style="color: #10b981; font-weight: 600;">🎉 ممتاز! إجاباتك صحيحة 100%</p>';
+                } else if (score >= totalQuestions / 2) {
+                    feedback.innerHTML = '<p style="color: #f59e0b; font-weight: 600;">👍 جيد! لديك فهم أساسي للرسوم البيانية</p>';
+                } else {
+                    feedback.innerHTML = '<p style="color: #ef4444; font-weight: 600;">📚 يمكنك المراجعة أكثر لتحسين فهمك</p>';
+                }
+            }
+        }
+
+        function setupCaseStudies() {
+            const caseTabs = document.querySelectorAll('.case-tab');
+            const caseContents = document.querySelectorAll('.case-content');
+            
+            caseTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetCase = this.dataset.case;
+                    
+                    // Update active tab
+                    caseTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    caseContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.dataset.case === targetCase) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+        }
+
+        // Initialize all advanced features
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                // Initialize main functionality
+                initializeComparisonPage();
+                createHeroChart();
+                
+                // Initialize advanced features if they exist
+                if (typeof setupAdvancedTools === 'function') {
+                    setupAdvancedTools();
+                }
+                if (typeof setupChartWizard === 'function') {
+                    setupChartWizard();
+                }
+                if (typeof createUsabilityChart === 'function') {
+                    createUsabilityChart();
+                }
+                
+                console.log('Comparison page initialized successfully');
+                
+            } catch (error) {
+                console.error('Error initializing comparison page:', error);
+                
+                // Try to find a suitable container for error message
+                let errorContainer = document.querySelector('.hero-section .container') || 
+                                   document.querySelector('.container') ||
+                                   document.body;
+                
+                if (errorContainer) {
+                    // Create error message element
+                    const errorDiv = document.createElement('div');
+                    errorDiv.innerHTML = `
+                        <div style="text-align: center; padding: 2rem; background: #fee2e2; border: 1px solid #fecaca; border-radius: 1rem; margin: 2rem 0; color: #991b1b;">
+                            <h3 style="margin-bottom: 1rem;">⚠️ حدث خطأ في تحميل الصفحة</h3>
+                            <p style="margin-bottom: 1rem;">يرجى إعادة تحميل الصفحة أو المحاولة مرة أخرى</p>
+                            <button onclick="location.reload()" style="padding: 0.75rem 1.5rem; background: #dc2626; color: white; border: none; border-radius: 0.5rem; cursor: pointer;">
+                                إعادة تحميل الصفحة
+                            </button>
+                        </div>
+                    `;
+                    
+                    // Insert error message at the beginning of the container
+                    errorContainer.insertBefore(errorDiv, errorContainer.firstChild);
+                }
+            }
+        });
+
+        // Add global error handler for chart-related errors
+        window.addEventListener('error', function(event) {
+            if (event.message && event.message.includes('Canvas is already in use')) {
+                console.warn('Chart canvas conflict detected, attempting to resolve...');
+                // Try to destroy all chart instances and restart
+                try {
+                    Object.values(chartInstances).forEach(chart => {
+                        if (chart && typeof chart.destroy === 'function') {
+                            chart.destroy();
+                        }
+                    });
+                    chartInstances = {};
+                    
+                    if (heroChartInstance) {
+                        heroChartInstance.destroy();
+                        heroChartInstance = null;
+                    }
+                    
+                    if (usabilityChartInstance) {
+                        usabilityChartInstance.destroy();
+                        usabilityChartInstance = null;
+                    }
+                    
+                    // Restart charts after a brief delay
+                    setTimeout(() => {
+                        updateComparison();
+                        createHeroChart();
+                        createUsabilityChart();
+                    }, 100);
+                } catch (cleanupError) {
+                    console.error('Error during chart cleanup:', cleanupError);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

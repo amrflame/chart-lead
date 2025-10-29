@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة معلومات البنك - ChartLead</title>
+    
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --secondary-color: #3b82f6;
+            --accent-color: #60a5fa;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --bg-tertiary: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+            
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            
+            --border-radius-sm: 0.375rem;
+            --border-radius-md: 0.5rem;
+            --border-radius-lg: 0.75rem;
+            --border-radius-xl: 1rem;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--spacing-md) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+        }
+
+        .dashboard-header {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .dashboard-title {
+            font-size: 2.25rem;
+            font-weight: bold;
+            margin-bottom: var(--spacing-sm);
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .kpi-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            transition: all 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .kpi-title {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .kpi-trend {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .trend-up {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+
+        .trend-down {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-color);
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .kpi-change {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .chart-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .chart-container {
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .risk-matrix {
+            background: var(--bg-tertiary);
+            border-radius: var(--border-radius-md);
+            padding: var(--spacing-md);
+            min-height: 200px;
+        }
+
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: var(--spacing-2xl);
+        }
+
+        @media (max-width: 768px) {
+            .main {
+                padding: var(--spacing-md);
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🏦</div>
+                <div class="logo-text">البنك الأهلي - لوحة التحكم</div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="exportDashboard()">📊 تصدير التقرير</button>
+                <button class="btn btn-primary" onclick="refreshData()">🔄 تحديث البيانات</button>
+                <a href="../templates.html" class="btn btn-secondary">← العودة للقوالب</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">🏦 لوحة معلومات الأداء المصرفي</h1>
+            <p class="dashboard-subtitle">مراقبة الأداء المالي وإدارة المخاطر - تحديث: أكتوبر 2024</p>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">إجمالي الأصول</span>
+                    <span class="kpi-trend trend-up">+5.2%</span>
+                </div>
+                <div class="kpi-value">2.5 مليار ريال</div>
+                <div class="kpi-change">زيادة بـ 125 مليون من الشهر الماضي</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">صافي الربح</span>
+                    <span class="kpi-trend trend-up">+8.7%</span>
+                </div>
+                <div class="kpi-value">180 مليون ريال</div>
+                <div class="kpi-change">زيادة بـ 14.5 مليون من الشهر الماضي</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">نسبة المخاطر</span>
+                    <span class="kpi-trend trend-down">-1.3%</span>
+                </div>
+                <div class="kpi-value">3.2%</div>
+                <div class="kpi-change">انخفاض بـ 0.4% من الشهر الماضي</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">معدل العائد</span>
+                    <span class="kpi-trend trend-up">+2.1%</span>
+                </div>
+                <div class="kpi-value">7.8%</div>
+                <div class="kpi-change">زيادة بـ 0.16% من الشهر الماضي</div>
+            </div>
+        </div>
+
+        <!-- Main Charts -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">📈 اتجاه الأرباح الشهرية</h3>
+                </div>
+                <div class="chart-container" id="profit-trend"></div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">🎯 توزيع المحفظة</h3>
+                </div>
+                <div class="chart-container" id="portfolio-distribution"></div>
+            </div>
+        </div>
+
+        <!-- Portfolio Analysis -->
+        <div class="portfolio-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">💰 تحليل مصادر الإيرادات</h3>
+                </div>
+                <div class="chart-container" id="revenue-waterfall"></div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">⚠️ مصفوفة المخاطر</h3>
+                </div>
+                <div class="risk-matrix" id="risk-matrix">
+                    <div style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+                        <div>مصفوفة تحليل المخاطر</div>
+                        <div style="font-size: 0.875rem; margin-top: 0.5rem;">تقييم المخاطر حسب الاحتمالية والتأثير</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 ChartLead - قالب لوحة معلومات البنوك. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        // Sample banking data
+        const bankingData = {
+            profitTrend: [
+                { month: 'يناير', profit: 145 },
+                { month: 'فبراير', profit: 158 },
+                { month: 'مارس', profit: 162 },
+                { month: 'أبريل', profit: 170 },
+                { month: 'مايو', profit: 168 },
+                { month: 'يونيو', profit: 175 },
+                { month: 'يوليو', profit: 180 }
+            ],
+            portfolioDistribution: [
+                { sector: 'القروض الشخصية', value: 35 },
+                { sector: 'قروض الشركات', value: 28 },
+                { sector: 'قروض العقارات', value: 22 },
+                { sector: 'الاستثمارات', value: 10 },
+                { sector: 'أخرى', value: 5 }
+            ],
+            revenueWaterfall: [
+                { category: 'الإيرادات الأساسية', value: 250 },
+                { category: 'الرسوم والعمولات', value: 45 },
+                { category: 'الاستثمارات', value: 32 },
+                { category: 'التكاليف التشغيلية', value: -85 },
+                { category: 'المخصصات', value: -62 },
+                { category: 'صافي الربح', value: 180 }
+            ]
+        };
+
+        function createProfitTrendChart() {
+            const container = document.getElementById('profit-trend');
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '300');
+            svg.setAttribute('viewBox', '0 0 600 300');
+
+            const data = bankingData.profitTrend;
+            const maxProfit = Math.max(...data.map(d => d.profit));
+            const chartHeight = 200;
+            const chartWidth = 500;
+            const marginLeft = 80;
+            const marginBottom = 50;
+
+            // Create gradient
+            const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+            const gradient = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+            gradient.setAttribute('id', 'profitGradient');
+            gradient.setAttribute('x1', '0%');
+            gradient.setAttribute('y1', '0%');
+            gradient.setAttribute('x2', '0%');
+            gradient.setAttribute('y2', '100%');
+
+            const stop1 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+            stop1.setAttribute('offset', '0%');
+            stop1.setAttribute('stop-color', '#3b82f6');
+            stop1.setAttribute('stop-opacity', '0.8');
+
+            const stop2 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+            stop2.setAttribute('offset', '100%');
+            stop2.setAttribute('stop-color', '#3b82f6');
+            stop2.setAttribute('stop-opacity', '0.1');
+
+            gradient.appendChild(stop1);
+            gradient.appendChild(stop2);
+            defs.appendChild(gradient);
+            svg.appendChild(defs);
+
+            // Draw axes
+            const xAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            xAxis.setAttribute('x1', marginLeft);
+            xAxis.setAttribute('y1', chartHeight + 20);
+            xAxis.setAttribute('x2', marginLeft + chartWidth);
+            xAxis.setAttribute('y2', chartHeight + 20);
+            xAxis.setAttribute('stroke', 'var(--border-color)');
+            svg.appendChild(xAxis);
+
+            const yAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            yAxis.setAttribute('x1', marginLeft);
+            yAxis.setAttribute('y1', 20);
+            yAxis.setAttribute('x2', marginLeft);
+            yAxis.setAttribute('y2', chartHeight + 20);
+            yAxis.setAttribute('stroke', 'var(--border-color)');
+            svg.appendChild(yAxis);
+
+            // Create path for line chart
+            let pathData = '';
+            let areaData = '';
+            
+            data.forEach((point, index) => {
+                const x = marginLeft + (index * (chartWidth / (data.length - 1)));
+                const y = 20 + (chartHeight - (point.profit / maxProfit) * chartHeight);
+                
+                if (index === 0) {
+                    pathData += `M ${x} ${y}`;
+                    areaData += `M ${x} ${chartHeight + 20} L ${x} ${y}`;
+                } else {
+                    pathData += ` L ${x} ${y}`;
+                    areaData += ` L ${x} ${y}`;
+                }
+                
+                // Add data points
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', x);
+                circle.setAttribute('cy', y);
+                circle.setAttribute('r', '4');
+                circle.setAttribute('fill', '#3b82f6');
+                svg.appendChild(circle);
+                
+                // Add value labels
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', x);
+                label.setAttribute('y', y - 10);
+                label.setAttribute('text-anchor', 'middle');
+                label.setAttribute('fill', 'var(--text-primary)');
+                label.setAttribute('font-size', '10');
+                label.textContent = point.profit + 'م';
+                svg.appendChild(label);
+                
+                // Add month labels
+                const monthLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                monthLabel.setAttribute('x', x);
+                monthLabel.setAttribute('y', chartHeight + 40);
+                monthLabel.setAttribute('text-anchor', 'middle');
+                monthLabel.setAttribute('fill', 'var(--text-secondary)');
+                monthLabel.setAttribute('font-size', '10');
+                monthLabel.textContent = point.month;
+                svg.appendChild(monthLabel);
+            });
+            
+            // Close area path
+            areaData += ` L ${marginLeft + chartWidth} ${chartHeight + 20} Z`;
+            
+            // Add area fill
+            const area = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            area.setAttribute('d', areaData);
+            area.setAttribute('fill', 'url(#profitGradient)');
+            svg.appendChild(area);
+            
+            // Add line
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            line.setAttribute('d', pathData);
+            line.setAttribute('stroke', '#3b82f6');
+            line.setAttribute('stroke-width', '3');
+            line.setAttribute('fill', 'none');
+            svg.appendChild(line);
+
+            container.appendChild(svg);
+        }
+
+        function createPortfolioChart() {
+            const container = document.getElementById('portfolio-distribution');
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '300');
+            svg.setAttribute('viewBox', '0 0 300 300');
+
+            const data = bankingData.portfolioDistribution;
+            const colors = ['#1e40af', '#3b82f6', '#60a5fa', '#93c5fd', '#dbeafe'];
+            const total = data.reduce((sum, item) => sum + item.value, 0);
+            
+            let currentAngle = 0;
+            const centerX = 150;
+            const centerY = 150;
+            const radius = 80;
+
+            data.forEach((item, index) => {
+                const sliceAngle = (item.value / total) * 2 * Math.PI;
+                const endAngle = currentAngle + sliceAngle;
+                
+                const x1 = centerX + radius * Math.cos(currentAngle);
+                const y1 = centerY + radius * Math.sin(currentAngle);
+                const x2 = centerX + radius * Math.cos(endAngle);
+                const y2 = centerY + radius * Math.sin(endAngle);
+                
+                const largeArcFlag = sliceAngle > Math.PI ? 1 : 0;
+                
+                const pathData = [
+                    `M ${centerX} ${centerY}`,
+                    `L ${x1} ${y1}`,
+                    `A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2}`,
+                    'Z'
+                ].join(' ');
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('fill', colors[index]);
+                path.setAttribute('stroke', 'var(--bg-secondary)');
+                path.setAttribute('stroke-width', '2');
+                svg.appendChild(path);
+                
+                // Add percentage labels
+                const labelAngle = currentAngle + sliceAngle / 2;
+                const labelX = centerX + (radius * 0.7) * Math.cos(labelAngle);
+                const labelY = centerY + (radius * 0.7) * Math.sin(labelAngle);
+                
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', labelX);
+                label.setAttribute('y', labelY);
+                label.setAttribute('text-anchor', 'middle');
+                label.setAttribute('fill', 'white');
+                label.setAttribute('font-size', '12');
+                label.setAttribute('font-weight', 'bold');
+                label.textContent = item.value + '%';
+                svg.appendChild(label);
+                
+                currentAngle = endAngle;
+            });
+
+            container.appendChild(svg);
+            
+            // Add legend
+            const legend = document.createElement('div');
+            legend.style.cssText = `
+                margin-top: 1rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            `;
+            
+            data.forEach((item, index) => {
+                const legendItem = document.createElement('div');
+                legendItem.style.cssText = `
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    font-size: 0.875rem;
+                `;
+                
+                const colorBox = document.createElement('div');
+                colorBox.style.cssText = `
+                    width: 12px;
+                    height: 12px;
+                    background: ${colors[index]};
+                    border-radius: 2px;
+                `;
+                
+                const label = document.createElement('span');
+                label.textContent = item.sector;
+                label.style.color = 'var(--text-secondary)';
+                
+                legendItem.appendChild(colorBox);
+                legendItem.appendChild(label);
+                legend.appendChild(legendItem);
+            });
+            
+            container.appendChild(legend);
+        }
+
+        function createWaterfallChart() {
+            const container = document.getElementById('revenue-waterfall');
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '300');
+            svg.setAttribute('viewBox', '0 0 500 300');
+
+            const data = bankingData.revenueWaterfall;
+            const maxValue = Math.max(...data.map(d => Math.abs(d.value)));
+            const barWidth = 60;
+            const chartHeight = 200;
+            
+            let cumulativeValue = 0;
+            
+            data.forEach((item, index) => {
+                const x = 50 + index * 70;
+                const barHeight = Math.abs(item.value / maxValue) * chartHeight * 0.8;
+                const isNegative = item.value < 0;
+                
+                let y;
+                if (index === 0) {
+                    y = 220 - barHeight;
+                } else if (index === data.length - 1) {
+                    // Final value (net profit)
+                    const finalValue = data.slice(0, -1).reduce((sum, d) => sum + d.value, 0);
+                    y = 220 - Math.abs(finalValue / maxValue) * chartHeight * 0.8;
+                } else {
+                    if (isNegative) {
+                        y = 220 - (cumulativeValue / maxValue) * chartHeight * 0.8;
+                    } else {
+                        y = 220 - ((cumulativeValue + item.value) / maxValue) * chartHeight * 0.8;
+                    }
+                }
+                
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', x);
+                rect.setAttribute('y', y);
+                rect.setAttribute('width', barWidth);
+                rect.setAttribute('height', barHeight);
+                rect.setAttribute('fill', isNegative ? '#ef4444' : (index === data.length - 1 ? '#10b981' : '#3b82f6'));
+                rect.setAttribute('rx', '4');
+                svg.appendChild(rect);
+                
+                // Add value labels
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', x + barWidth / 2);
+                label.setAttribute('y', y - 5);
+                label.setAttribute('text-anchor', 'middle');
+                label.setAttribute('fill', 'var(--text-primary)');
+                label.setAttribute('font-size', '10');
+                label.textContent = item.value + 'م';
+                svg.appendChild(label);
+                
+                // Add category labels
+                const categoryLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                categoryLabel.setAttribute('x', x + barWidth / 2);
+                categoryLabel.setAttribute('y', 250);
+                categoryLabel.setAttribute('text-anchor', 'middle');
+                categoryLabel.setAttribute('fill', 'var(--text-secondary)');
+                categoryLabel.setAttribute('font-size', '8');
+                categoryLabel.textContent = item.category.split(' ')[0];
+                svg.appendChild(categoryLabel);
+                
+                if (index < data.length - 1) {
+                    cumulativeValue += item.value;
+                }
+            });
+
+            container.appendChild(svg);
+        }
+
+        function refreshData() {
+            alert('تم تحديث البيانات بنجاح! 📊');
+            // Recreate all charts with updated data
+            createProfitTrendChart();
+            createPortfolioChart();
+            createWaterfallChart();
+        }
+
+        function exportDashboard() {
+            alert('سيتم تصدير التقرير كملف PDF 📄');
+            // Here you would implement the actual export functionality
+        }
+
+        // Initialize dashboard
+        function initDashboard() {
+            createProfitTrendChart();
+            createPortfolioChart();
+            createWaterfallChart();
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+</body>
+</html>

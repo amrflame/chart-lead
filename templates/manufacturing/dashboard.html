@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التصنيع - ChartLead</title>
+    
+    <style>
+        :root {
+            --primary-color: #d97706;
+            --secondary-color: #f59e0b;
+            --accent-color: #fbbf24;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --bg-tertiary: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+            
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            
+            --border-radius-sm: 0.375rem;
+            --border-radius-md: 0.5rem;
+            --border-radius-lg: 0.75rem;
+            --border-radius-xl: 1rem;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--spacing-md) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+        }
+
+        .dashboard-header {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .dashboard-title {
+            font-size: 2.25rem;
+            font-weight: bold;
+            margin-bottom: var(--spacing-sm);
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .kpi-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            transition: all 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .kpi-title {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .kpi-trend {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .trend-up {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+
+        .trend-down {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-color);
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .kpi-change {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .chart-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .chart-container {
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .main {
+                padding: var(--spacing-md);
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⚙️</div>
+                <div class="logo-text">مصنع الإنتاج - لوحة التحكم</div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="exportReport()">📊 تصدير التقرير</button>
+                <button class="btn btn-primary" onclick="refreshData()">🔄 تحديث البيانات</button>
+                <a href="../templates.html" class="btn btn-secondary">← العودة للقوالب</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">⚙️ لوحة معلومات التصنيع والإنتاج</h1>
+            <p class="dashboard-subtitle">مراقبة الإنتاجية وإدارة الجودة - تحديث: أكتوبر 2024</p>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">كفاءة الإنتاج</span>
+                    <span class="kpi-trend trend-up">+3.2%</span>
+                </div>
+                <div class="kpi-value">87.5%</div>
+                <div class="kpi-change">زيادة بـ 2.8% من الشهر الماضي</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">الإنتاج اليومي</span>
+                    <span class="kpi-trend trend-up">+5.7%</span>
+                </div>
+                <div class="kpi-value">2,450 وحدة</div>
+                <div class="kpi-change">زيادة بـ 132 وحدة من الأمس</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">معدل الجودة</span>
+                    <span class="kpi-trend trend-up">+1.1%</span>
+                </div>
+                <div class="kpi-value">96.8%</div>
+                <div class="kpi-change">تحسن بـ 1.1% من الشهر الماضي</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">وقت التوقف</span>
+                    <span class="kpi-trend trend-down">-15%</span>
+                </div>
+                <div class="kpi-value">2.3 ساعة</div>
+                <div class="kpi-change">انخفاض بـ 0.4 ساعة من الأمس</div>
+            </div>
+        </div>
+
+        <!-- Main Charts -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">📈 اتجاه الإنتاج الأسبوعي</h3>
+                </div>
+                <div class="chart-container" id="production-trend"></div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">🎯 مؤشرات الأداء</h3>
+                </div>
+                <div class="chart-container" id="performance-gauges"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Manufacturing data
+        const manufacturingData = {
+            productionTrend: [
+                { day: 'الإثنين', production: 2280 },
+                { day: 'الثلاثاء', production: 2350 },
+                { day: 'الأربعاء', production: 2420 },
+                { day: 'الخميس', production: 2390 },
+                { day: 'الجمعة', production: 2450 },
+                { day: 'السبت', production: 2320 },
+                { day: 'الأحد', production: 2180 }
+            ],
+            performanceMetrics: [
+                { metric: 'الكفاءة', value: 87.5, target: 90 },
+                { metric: 'الجودة', value: 96.8, target: 95 },
+                { metric: 'السلامة', value: 99.2, target: 98 }
+            ]
+        };
+
+        function createProductionTrendChart() {
+            const container = document.getElementById('production-trend');
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '300');
+            svg.setAttribute('viewBox', '0 0 600 300');
+
+            const data = manufacturingData.productionTrend;
+            const maxProduction = Math.max(...data.map(d => d.production));
+            const chartHeight = 200;
+            const chartWidth = 500;
+            const marginLeft = 80;
+
+            // Draw bars
+            data.forEach((point, index) => {
+                const barWidth = 60;
+                const barHeight = (point.production / maxProduction) * chartHeight;
+                const x = marginLeft + (index * 70);
+                const y = 20 + (chartHeight - barHeight);
+                
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', x);
+                rect.setAttribute('y', y);
+                rect.setAttribute('width', barWidth);
+                rect.setAttribute('height', barHeight);
+                rect.setAttribute('fill', '#f59e0b');
+                rect.setAttribute('rx', '4');
+                svg.appendChild(rect);
+                
+                // Add value labels
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', x + barWidth/2);
+                label.setAttribute('y', y - 5);
+                label.setAttribute('text-anchor', 'middle');
+                label.setAttribute('fill', 'var(--text-primary)');
+                label.setAttribute('font-size', '10');
+                label.textContent = point.production;
+                svg.appendChild(label);
+                
+                // Add day labels
+                const dayLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                dayLabel.setAttribute('x', x + barWidth/2);
+                dayLabel.setAttribute('y', chartHeight + 40);
+                dayLabel.setAttribute('text-anchor', 'middle');
+                dayLabel.setAttribute('fill', 'var(--text-secondary)');
+                dayLabel.setAttribute('font-size', '10');
+                dayLabel.textContent = point.day;
+                svg.appendChild(dayLabel);
+            });
+
+            container.appendChild(svg);
+        }
+
+        function createPerformanceGauges() {
+            const container = document.getElementById('performance-gauges');
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '300');
+            svg.setAttribute('viewBox', '0 0 300 300');
+
+            const data = manufacturingData.performanceMetrics;
+            const colors = ['#f59e0b', '#10b981', '#3b82f6'];
+
+            data.forEach((metric, index) => {
+                const y = 50 + index * 80;
+                const barWidth = 200;
+                const barHeight = 20;
+                const progress = metric.value / 100;
+                
+                // Background bar
+                const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                bgRect.setAttribute('x', 70);
+                bgRect.setAttribute('y', y);
+                bgRect.setAttribute('width', barWidth);
+                bgRect.setAttribute('height', barHeight);
+                bgRect.setAttribute('fill', 'var(--bg-tertiary)');
+                bgRect.setAttribute('rx', '10');
+                svg.appendChild(bgRect);
+                
+                // Progress bar
+                const progressRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                progressRect.setAttribute('x', 70);
+                progressRect.setAttribute('y', y);
+                progressRect.setAttribute('width', barWidth * progress);
+                progressRect.setAttribute('height', barHeight);
+                progressRect.setAttribute('fill', colors[index]);
+                progressRect.setAttribute('rx', '10');
+                svg.appendChild(progressRect);
+                
+                // Metric label
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', 60);
+                label.setAttribute('y', y + 15);
+                label.setAttribute('text-anchor', 'end');
+                label.setAttribute('fill', 'var(--text-secondary)');
+                label.setAttribute('font-size', '12');
+                label.textContent = metric.metric;
+                svg.appendChild(label);
+                
+                // Value label
+                const valueLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                valueLabel.setAttribute('x', 280);
+                valueLabel.setAttribute('y', y + 15);
+                valueLabel.setAttribute('text-anchor', 'start');
+                valueLabel.setAttribute('fill', 'var(--text-primary)');
+                valueLabel.setAttribute('font-size', '12');
+                valueLabel.setAttribute('font-weight', 'bold');
+                valueLabel.textContent = metric.value + '%';
+                svg.appendChild(valueLabel);
+            });
+
+            container.appendChild(svg);
+        }
+
+        function refreshData() {
+            alert('تم تحديث بيانات الإنتاج بنجاح! ⚙️');
+            createProductionTrendChart();
+            createPerformanceGauges();
+        }
+
+        function exportReport() {
+            alert('سيتم تصدير تقرير الإنتاج كملف PDF 📄');
+        }
+
+        // Initialize dashboard
+        function initDashboard() {
+            createProductionTrendChart();
+            createPerformanceGauges();
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+</body>
+</html>
