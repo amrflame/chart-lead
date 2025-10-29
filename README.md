@@ -78,7 +78,7 @@ http://localhost:8000
 
 ## التواصل
 - المطور: Amr
-- البريد الإلكتروني: [your-email@example.com]
+- البريد الإلكتروني: [amrflame@outlook.com]
 
 ---
 © 2025 ChartLead. جميع الحقوق محفوظة.
